@@ -1,3 +1,13 @@
+# Part 1 - Overview
+
+This course as a whole will explore the deployment, provisioning, and advanced automation of a virtualization environment built on your own Supermicro server in Freeman 105 network closet. For those of you that have taken SYS350 in the Fall, the first 2 weeks will be similar, especially the esxi deployments, but there will be some differences so pay attention to the labs and don't just blindly resubmit assignments!
+
+In this first of three parts of the course, we will investigate how a systems administrator can provision physical and virtual infrastructure by booting and installing systems across the network.  We will also be laying the groundwork by configuring and deploying our own hypervisors.
+
+* Week 1 & 2 SuperMicro Configuration and ESXi installation
+* Week 3 - AD and vCenter
+* Week 4 & 5 Fog, Image Capture and Deploy
+
 ## Week 1: 
 
 [Lecture](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9001)
