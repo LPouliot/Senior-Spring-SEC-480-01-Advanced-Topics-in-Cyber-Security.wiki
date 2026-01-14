@@ -34,7 +34,8 @@ Network and Storage
 This is not meant to be excessively deep research, nor are you expected to get everything right or make 'correct' decisions. The point of this exercise and how it will be evaluated, is to show a solid understanding of the above considerations, technologies, and options, with valid research.
 
 
-
+Link to Document
+* Here
 
 
 
