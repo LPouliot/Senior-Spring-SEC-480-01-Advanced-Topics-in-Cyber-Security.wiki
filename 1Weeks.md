@@ -1,5 +1,7 @@
 ## Week 1: 
 
+[Notes]
+
 
 ***
 ## Week 2: 
