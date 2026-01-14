@@ -14,6 +14,8 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 [Lecture](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9001)
 
+[Research Assignment]()
+
 
 ***
 ## Week 2: 
