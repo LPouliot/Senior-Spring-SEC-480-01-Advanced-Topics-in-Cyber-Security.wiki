@@ -7,3 +7,12 @@
 ## [Canvas](https://champlain.instructure.com/courses/2616972)
 
 ***
+
+## References 
+
+Network Assignments - In Drive
+
+[Tech Journaling Modules](https://docs.google.com/document/d/1F1VYJZF-9Kv0YPG9NZG0iDYHYI1yMJMs4IWZtpxXwRo/edit?usp=sharing)
+
+[xubuntu script for base-vms](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh)
+
