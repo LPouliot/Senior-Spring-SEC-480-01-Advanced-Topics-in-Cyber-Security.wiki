@@ -292,22 +292,215 @@ Set the Ethernet eth0 address to DHCP
 
 <img width="782" height="48" alt="image" src="https://github.com/user-attachments/assets/16120fee-f116-4294-917e-c9fabd32e9a5" />
 
+Right now, ssh is not set up, so it has to be set up for listening. This will allow us to ssh into VyOS once the IP address is located, and will make it easier for automation. 
+* `set service ssh listen-address 0.0.0.0`
+
+Always commit and save afterwards 
+
+<img width="778" height="60" alt="image" src="https://github.com/user-attachments/assets/be55b5f8-0759-4378-ac31-8467134b815b" />
 
 
+Ensure to exit, so there are no more configurations to the machine, and then poweroff the system for it to reset 
+
+<img width="778" height="97" alt="image" src="https://github.com/user-attachments/assets/b38b9c28-1017-4582-b629-3d4aa64478c1" />
+
+Now the CD-ROM, the Compact Disc-Read Only Memory, needs to be removed to avoid cloning issues. 
+
+Exit out of the VM, as it should be powered off, and head to the edit settings
+
+Change the CD/DVD Drive 1 to Host Device, and then save
+
+<img width="776" height="92" alt="image" src="https://github.com/user-attachments/assets/d01476d8-49a7-4f6f-861a-d14a4873bb0a" />
+
+### Take a snapshot! Save the work! 
+
+<img width="401" height="286" alt="image" src="https://github.com/user-attachments/assets/28e4f35a-6b68-4426-9742-7fe3021578c5" />
+
+Go back into the VM settings and switch the network adapters around. Eth0 did not gain an address until it was switched. 
+
+<img width="627" height="158" alt="image" src="https://github.com/user-attachments/assets/0452fd75-ca35-46cc-9e73-51eb3c23b60f" />
+
+Now there is an address for eth0! Can ssh to use copy and paste, which will be helpful later!
+
+<img width="778" height="156" alt="image" src="https://github.com/user-attachments/assets/c6702be4-d77c-4e2a-ab54-7c403c80d253" />
+
+(Just in case, how to change the password)
+* configure 
+* set system login user vyos authentication plaintext-password [password] 
+* commit 
+* save 
 
 
+Now will be conjuring the IP address for the VM, 480-FW-Lily IP addresses are: 
+* eth0 = 192.168.3.34/24
+* eth1 = 10.0.17.2/24
+
+`set interfaces ethernet eth# address ##.##.##.##/##`
+
+<img width="627" height="191" alt="image" src="https://github.com/user-attachments/assets/e5616856-abcd-4b01-9b09-73de3aa64dc9" />
 
 
+Test pinging the room/default gateway: 192.168.3.250
+
+<img width="632" height="160" alt="image" src="https://github.com/user-attachments/assets/09861e80-3867-40c3-b37c-d002cbcdf002" />
+
+Adding description to eth0 and eth1 for a better understanding of where they go.
+
+<img width="777" height="77" alt="image" src="https://github.com/user-attachments/assets/a30853bd-7ada-4829-824e-81ee1aca3a8d" />
+
+Setting the default gateway, so any VM that wants to broadcast out and go past the FW is able to do so. 
+
+<img width="780" height="42" alt="image" src="https://github.com/user-attachments/assets/9894fea5-ab5d-4e8d-b912-3ff4b56e4b08" />
+
+Configuring the domain name servers/name controllers, which are the cyberlocal ones:
+* 192.168.4.4
+* 192.168.4.5
+
+<img width="602" height="97" alt="image" src="https://github.com/user-attachments/assets/77235f15-e97b-48da-9ede-faa2922872ee" />
+
+Set DNS forwarding, and set the listen request for domain resolution on 10.0.17.2
+
+Also set the allow from anyone using 10.0.17.0/24
+
+<img width="730" height="120" alt="image" src="https://github.com/user-attachments/assets/2e0daa64-bc3b-48f5-9a80-03293acf9479" />
+
+Creating NAT Rules
+* The idea is that it will see any 10.0.17.# and then masquerade that IP address as the router IP address when it is set out to the WAN. 
+* Can increment the rules by 10 - as shown in the first rule
+* The 2nd command shows that the outbound interface will connect to the cyber network 
+* The 3rd command shows the masquerading translation
+
+<img width="781" height="132" alt="image" src="https://github.com/user-attachments/assets/04e90957-3ff2-49ea-824c-99cbbcb4fdf4" />
+
+Changing the hostname to 480-FW-Lily
+* Then Commit, Save, exit!
+
+<img width="660" height="60" alt="image" src="https://github.com/user-attachments/assets/10250281-480f-420f-ad96-3612ed6f57ed" />
+
+Testing by pinging Google
+
+<img width="662" height="188" alt="image" src="https://github.com/user-attachments/assets/cf219f4d-163e-4981-8f76-1e8959e8f6b9" />
+
+Result after everything:
+
+<img width="777" height="146" alt="image" src="https://github.com/user-attachments/assets/d1b52b82-1fc2-4b90-8260-dbf36082bfed" />
+
+*** 
+
+## MGMT/WAN VM
+
+Enter the Machine 
+
+Install Xbuntu using the Installer below
+* Stick with the defaults until very specific questions arise 
+
+<img width="96" height="95" alt="image" src="https://github.com/user-attachments/assets/a3e36e84-8d8f-4455-8699-a051c754b64e" />
+
+Creating the champuser account
+
+<img width="480" height="228" alt="image" src="https://github.com/user-attachments/assets/11dff2cd-4700-47f8-a066-408de7dc075c" />
+
+Review of everything
+
+<img width="421" height="417" alt="image" src="https://github.com/user-attachments/assets/57f3234e-baee-404b-9b66-d61d063df0e4" />
+
+Once it is finally installed, move on to configuration
 
 
+Xubuntu-wan MGMT: 
+* IP address = 10.0.17.100/24
+* Gateway = 10.0.17.2
+
+Link to Documentation for xUbuntu Setup 
+* [Lab-1](https://github.com/LPouliot/Junior-Spring-SEC-350-Enterprise-and-Network-Security-Controls/wiki/Lab%E2%80%9001)
+* [Lab-2](https://github.com/LPouliot/Junior-Spring-SEC-350-Enterprise-and-Network-Security-Controls/wiki/Lab%E2%80%9002%E2%80%902)
+
+<img width="528" height="277" alt="image" src="https://github.com/user-attachments/assets/c4d5f40c-9415-4bd8-94cf-ca12bba2cf8d" />
+
+Make sure it is selected instead of the other connections 
+
+<img width="157" height="70" alt="image" src="https://github.com/user-attachments/assets/389b107e-70bc-4b97-ba3d-c04824e8d61e" />
+
+The new IP is up and running! 
+
+<img width="581" height="197" alt="image" src="https://github.com/user-attachments/assets/79038b17-8145-4a93-b2d9-b9a452ec4942" />
+
+Adding a new admin user and making them a usermod with sudo privileges
+* `sudo adduser admin`
+* `sudo usermod -aG sudo admin`
+
+<img width="512" height="358" alt="image" src="https://github.com/user-attachments/assets/8ed0cbe1-7231-434d-a114-1ccb15c69c26" />
+
+Now it’s time to use the given script at the start of the lab:
+* https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh 
+
+What the script completes:
+* Update and upgrade apps 
+* Installs remote desktop 
+* Installs ssh, removes old keys, 
+* Ensures MAC addresses are not captured in udev 
+* Echoing the Xubuntu hostname
+* Cleaning apt-get 
+* Remove machine-id 
+
+Command to enter root:
+* `Sudo -i`
 
 
+wget the **raw** https of the script, which was posted on GitHub code section
+* Beside the edit code, there is a button called raw
 
+The name of the .sh file is Ubuntu-Script 
 
+<img width="778" height="130" alt="image" src="https://github.com/user-attachments/assets/5e29f6cb-05e9-416a-ab70-aa81a18620af" />
 
+Turning the ubuntu-desktop.sh into an executable 
 
+Then executing the program located in the current directory (which is the Ubuntu Script)
 
+<img width="353" height="36" alt="image" src="https://github.com/user-attachments/assets/e525a726-f284-452c-a430-4a87402190df" />
 
+Once it finally downloads, remove .deb files that were left over from the installation 
+
+<img width="780" height="67" alt="image" src="https://github.com/user-attachments/assets/3388207d-e0b9-4f54-ad22-2ac15241c041" />
+
+Then shutdown!
+
+<img width="282" height="16" alt="image" src="https://github.com/user-attachments/assets/048be5a7-1634-43a8-92f1-c83189ae7424" />
+
+Edit the settings of the MGMT VM and remove the CD-ROM, changing it to Host Device
+
+<img width="776" height="96" alt="image" src="https://github.com/user-attachments/assets/f966395a-77d6-4439-9844-39a9b8141ecd" />
+
+Then take a new snapshot 
+
+<img width="571" height="262" alt="image" src="https://github.com/user-attachments/assets/013cbcaa-cfaf-4cb1-a9c9-bc2292573e6d" />
+
+Head back to settings and change the Network Adapter from VM Network to 480-Internal/WAN 
+
+<img width="602" height="67" alt="image" src="https://github.com/user-attachments/assets/77a62796-afeb-4f58-a959-762228bee2c1" />
+
+Log in using the new Admin account, and also apply the new system hostname 
+
+<img width="576" height="86" alt="image" src="https://github.com/user-attachments/assets/79076bd7-ad18-4b4a-968a-87e0605df4b8" />
+
+*** 
+
+### Troubleshooting
+
+When attempting to enter Firefox to look up champlain.edu, it kept failing. Tested:
+* Pinging 8.8.8.8 
+* Pinging 10.0.17.2 (the gateway)
+
+But both pings failed. However, pinging the MGMT-VM from the Firewall VM was successful, showing that it was a problem within the MGMT-VM. 
+
+The network configuration for the VM was unchanged. 
+
+Steps to Solution:
+* ip neigh show - a command that displays ARP resolution
+* * When the command was used, it displayed STABLE, which means the machine had previously communicated, but the ARP entry hadn’t been refreshed. 
+
+<img width="650" height="52" alt="image" src="https://github.com/user-attachments/assets/1359f425-6cdd-4668-9198-8c8f288661e0" />
 
 
 
