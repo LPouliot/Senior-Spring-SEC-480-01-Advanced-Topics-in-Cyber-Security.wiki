@@ -578,6 +578,6 @@ At the end of your video demonstration, capture a structured walk through of all
 Grading Criteria.
 * You must meet all the requirements to move on, this includes evidence of comprehensive and professional documentation and journaling.
 
-## [Link to Video](
+## [Link to Video](https://drive.google.com/file/d/14UmSXhqFaFLVudyO55lz9TFrSAApD_GC/view?usp=sharing)
 
 ***
