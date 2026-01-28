@@ -179,6 +179,129 @@ Creating a new directory named ISOs, where Xbuntu, Windows Server, and Vyos will
 
 <img width="692" height="416" alt="image" src="https://github.com/user-attachments/assets/96a32dd3-63bc-4f96-ba36-74a60b67c6c1" />
 
+Name the new directory ISO, and place the Xbuntu, Windows Server, and Vyos downloads within
+
+<img width="757" height="256" alt="image" src="https://github.com/user-attachments/assets/7070c1aa-531c-4bd5-9876-23114e43d425" />
+
+*** 
+
+## Create a MGMT/WAN VM Machine
+
+* Linux - Ubuntu Linux 64-bit
+* Datastore 2
+* CPU - 2
+* Memory - 3 GB
+* HardDisk - 25
+* **Thin Provision**
+* Network adapter 1 - VM Network (This will be changed later)
+* CD/Rom - Datastore - ISO - xubuntu (This will be changed later)
+
+Connect at power on 
+
+<img width="690" height="273" alt="image" src="https://github.com/user-attachments/assets/2ff551f6-c854-4193-8f1a-0269b45f09f0" />
+
+<img width="597" height="102" alt="image" src="https://github.com/user-attachments/assets/7b1219c9-2fa5-4294-aaaa-0645919b974f" />
+
+<img width="642" height="515" alt="image" src="https://github.com/user-attachments/assets/8b89387f-ea92-44b2-9163-1c82ef7d3290" />
+
+<img width="610" height="411" alt="image" src="https://github.com/user-attachments/assets/e7089207-ab6c-4d3d-bb44-6b26a86e251c" />
+
+
+*** 
+
+## Create a FW (Firewall) VM Machine
+
+* Linux - Debian GNU/Lunix 10  64 bit OR Other 5.xLinux 64-bit
+* Datastore 2
+* CPU - 1
+* HardDisk -10
+* Thin Provision
+* Network adapter 1 - 480-Internal 
+* Add Network Adapter
+* New Network adapter - VM Network
+* Make sure both adapters are connected 
+* CD/Rom - Datastore - ISO - Vyos 
+
+Connect at power on 
+
+<img width="591" height="443" alt="image" src="https://github.com/user-attachments/assets/7f4db88b-a691-4d25-a070-d8cf74dca192" />
+
+<img width="607" height="147" alt="image" src="https://github.com/user-attachments/assets/54719c73-20e2-4c9a-9e06-14ba6f576f63" />
+
+<img width="577" height="360" alt="image" src="https://github.com/user-attachments/assets/c17dd97f-0868-4e53-9b5b-9871e821c485" />
+
+<img width="596" height="335" alt="image" src="https://github.com/user-attachments/assets/7d01aa46-0488-4209-afc8-3536822308c0" />
+
+***
+
+## Result of VM Creation 
+
+<img width="778" height="102" alt="image" src="https://github.com/user-attachments/assets/0ba23bed-8e4f-4940-89d1-d5718b334b19" />
+
+***
+
+## Within the Firewall Machine 
+
+Entering VyOS Firewall VM
+* Enter the default username and password 
+
+Install the image 
+* `Install Image`
+
+<img width="777" height="127" alt="image" src="https://github.com/user-attachments/assets/b0bd5919-a6a0-4447-b402-f27924f58be6" />
+
+Pick all defaults when there are questions to answer 
+
+<img width="778" height="422" alt="image" src="https://github.com/user-attachments/assets/16793ff7-a657-467d-b1b8-7e4a107e1b60" />
+
+Create a new user and password for the administrator account 
+
+<img width="780" height="105" alt="image" src="https://github.com/user-attachments/assets/33e645ea-a126-4429-8b10-6a96f7f6d168" />
+
+Reboot the system once it is complete 
+
+<img width="767" height="108" alt="image" src="https://github.com/user-attachments/assets/7d3ec5ab-6224-4375-95a3-52792c56ccca" />
+
+Now FW has to be configured, because there is a problem with how it is currently configured- the MAC and IP addresses are within the configuration, which can cause problems with cloning, since there are now duplicate layer-two addresses. Networking issues should be avoided. 
+
+Configure, which is a mode to configure or change VM settings, similar to CISCO conf command 
+* `configure`
+
+<img width="347" height="77" alt="image" src="https://github.com/user-attachments/assets/8f25e737-e5be-41a0-b5b1-d4b14905d1b2" />
+
+Remove the two existing eth hw-id 
+* `show interfaces`
+* `delete interfaces ethernet eth0 hw-id`
+* `delete interfaces ethernet eth1 hw-id`
+
+<img width="728" height="373" alt="image" src="https://github.com/user-attachments/assets/269c4b53-d9ad-412c-aa57-10ec59fe46c6" />
+
+Whenever any changes are made, always commit and save them to keep the changes
+
+<img width="737" height="132" alt="image" src="https://github.com/user-attachments/assets/6f6484d1-b245-4cd3-880b-223572820733" />
+
+Since it saved, there now shouldn’t be any saved interfaces 
+
+<img width="428" height="215" alt="image" src="https://github.com/user-attachments/assets/9e60d865-2403-4f93-9bf0-5c477b8cd174" />
+
+
+We want eth0 to pick up a DHCP address automatically 
+
+Set the Ethernet eth0 address to DHCP 
+* `set interfaces ethernet eth0 address dhcp`
+
+<img width="782" height="48" alt="image" src="https://github.com/user-attachments/assets/16120fee-f116-4294-917e-c9fabd32e9a5" />
+
+
+
+
+
+
+
+
+
+
+
 
 
 
