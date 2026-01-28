@@ -16,3 +16,4 @@ Network Assignments - In Drive
 
 [xubuntu script for base-vms](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/ubuntu-desktop.sh)
 
+[Green Mountain Cyber](https://greenmountaincyber.com/docs/category/devops-480)
