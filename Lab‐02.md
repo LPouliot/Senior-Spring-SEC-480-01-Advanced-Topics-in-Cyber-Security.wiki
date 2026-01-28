@@ -30,6 +30,38 @@ Reminder:
 
 ***
 
+## Requirements
+
+The rough steps you will take, document and test include. 
+Access the server console iKVM 
+
+Boot to an ESXi8 Installer USB Stick 
+* Use RUFUS to create the bootable USB, download from Microsoft store
+* * https://rufus.ie/en/ 
+* You may also use alternatives like Ventoy or BalenaEtcher 
+
+Install ESXi 
+
+Configure the Management Network 
+* You may or may not get a DHCP assignment, regardless, use a static assignment based on the host IP given to you in the course IP spreadsheet
+
+Access the ESXi web interface 
+
+Remove the IPMI interface connection
+* This is optional, we currently have enough interfaces on our switches in the course rack for everyone to leave in the IPMI connection if you choose. (don’t need to do)
+
+Configure any secondary datastores available 
+* You may have a secondary datastore that has existing files, VMs, or partitions. If so, please delete that datastore entirely and recreate
+
+Create a virtual 480-WAN 
+* Use ISOs & Networking demo above
+
+Deploy your cyber.local gateway system called 480-fw 
+
+Deploy a 480-WAN based virtual machine (xubuntu-wan)  
+
+***
+
 ## SEC480 Folder within Cyber-Share
 
 <img width="647" height="553" alt="image" src="https://github.com/user-attachments/assets/d7f3f072-24d1-46d1-ab6c-fc39397c5092" />
@@ -502,12 +534,48 @@ Steps to Solution:
 
 <img width="650" height="52" alt="image" src="https://github.com/user-attachments/assets/1359f425-6cdd-4668-9198-8c8f288661e0" />
 
+**Solution:**
+* sudo ip neigh flush dev ens34
+* ping 10.0.17.2
+* ip neigh show
+* * ARP (Address Resolution Protocol) is how devices find each other’s MAC addresses within a local network. The command clears the ARP cache for the ens34 interface, allowing the outdated connection to be removed and re-learning the gateway MAC address. 
 
+<img width="777" height="342" alt="image" src="https://github.com/user-attachments/assets/a3063e9c-353e-4de3-a8c7-e3ca4a379814" />
 
+*** 
 
+## IMPORTANT / Another Solution to the problem 
 
+**Do not suspend VMs while working**; suspension completely freezes the VM and network connection.
 
+Suspending the FW-VM freezes the connection, so MGMT was unable to reach the firewall and beyond because of it. 
 
+Solution:
+* Snapshots! 
 
+***
+
+## Deliverables
+
+You do need to capture in your video a structured walk through of the content you've authored for this assignment.  Make sure to meet the journal requirements specified below.  Work on your production values because in this day and age, video demonstrations are a valid means to communicate.
+
+Include: Link to TechJournal and share Github to Ryan, along with the video 
+* Ryan’s Git: rtgillien 
+
+A video that demonstrates the test case shown in the proof video
+
+Make sure to demonstrate
+* from xubuntu-wan tracepath to champlain.edu with 4 hops, print out the IP address as well (see switches in video)
+* Named xubuntu-wan administrative user
+* Your IP is 10.0.17.100
+* browse to or curl champlain.edu 
+
+At the end of your video demonstration, capture a structured walk through of all the wiki content you generated in support of this milestone
+* Expectations and advice for your tech journal can be found in this [document](https://docs.google.com/document/d/1F1VYJZF-9Kv0YPG9NZG0iDYHYI1yMJMs4IWZtpxXwRo/edit?usp=sharing) and include:
+* * Detailed configuration and build steps to include links to any configuration files you need to generate.
+* * A chronological diary of events by day that indicate those things you accomplished.
+
+Grading Criteria.
+* You must meet all the requirements to move on, this includes evidence of comprehensive and professional documentation and journaling.
 
 
