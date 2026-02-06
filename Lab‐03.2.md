@@ -105,7 +105,7 @@ The error is related to the SUID sandbox security feature in Chrome/Chromium. Th
 Solution:
 * Run it without a sandbox
 ```
-`./installer  --no-sandbox`
+./installer  --no-sandbox
 ```
 * It gave out an answer as if it was going to fail again, but the installer showed up.
 
