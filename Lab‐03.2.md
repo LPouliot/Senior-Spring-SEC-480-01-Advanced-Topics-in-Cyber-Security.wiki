@@ -172,7 +172,7 @@ Login using the following user:
 **If needed**
 
 Enter management portal (uses root as login)
-* https://vcenter.lily.local:4580
+* https://vcenter.lily.local:5480
 
 This lab will pause here and continue in a mini lab that will be tacked onto next week to give some breathing room, but we aren’t done with vCenter! We still need to integrate SSO and do some updates.
 
