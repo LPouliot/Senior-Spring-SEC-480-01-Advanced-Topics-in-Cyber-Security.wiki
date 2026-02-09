@@ -1,6 +1,6 @@
-Milestone 3 - vCenter Cont. (SSO Intergration)
+# Milestone 3 - vCenter Cont. (SSO Integration)
 
-This is a continuation milestone 3 where we will finish updating vSphere and configuring our SSO (Single-Sign-On) provider
+This is a continuation of milestone 3, where we will finish updating vSphere and configuring our SSO (Single-Sign-On) provider
 
 ***
 
