@@ -7,7 +7,8 @@ This is a continuation milestone 3 where we will finish updating vSphere and con
 ## Resources
 
 [vcenter build demo video](https://drive.google.com/file/d/10-ZEVxxzkSnT_oes68sXKnrpwc8jPEZT/view?usp=share_link) 
-* (same as milestone 3)
+
+(same as milestone 3)
 
 
 *** 
