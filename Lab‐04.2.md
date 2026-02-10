@@ -21,6 +21,169 @@ In this milestone we will install powershell and powercli on xubuntu-wan and han
 
 *** 
 
+## Download Xubuntu Dependencies or Powercli and Ansible on the Xubuntu-wan
+
+Installing Ansible and the Ansible dependencies
+
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
+
+<img width="780" height="217" alt="image" src="https://github.com/user-attachments/assets/e348edd7-1075-43ce-a5f0-652aa42bdac9" />
+
+
+Edit the ansible.cfg and change host_key_checking to FALSE
+
+```
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
+
+<img width="675" height="106" alt="image" src="https://github.com/user-attachments/assets/719cd784-2f65-4023-b6fe-3000d09f7a99" />
+
+## Install PowerShell and the PowerCLI Libraries.
+
+Powershell Snap
+
+```
+sudo snap install powershell --classic
+pwsh
+Write-Host $PSVersionTable
+```
+
+<img width="780" height="140" alt="image" src="https://github.com/user-attachments/assets/54929ca4-cf43-47e4-b1b1-129408e486ec" />
+
+Powershell Libraries 
+
+```
+Install-Module VMware.PowerCLI -Scope CurrentUser
+Get-Module VMware.PowerCLI -ListAvailable
+Set-PowerCLIConfiguration -InvalidCertificateAction Ignore
+Set-PowerCLIConfiguration -Scope User -ParticipateInCEIP $false
+```
+
+## Install other Useful Software
+
+Onboard is useful to execute function commands in the vcenter console like F2
+
+```
+sudo apt install remmina onboard
+sudo snap install code --classic
+```
+
+## Testing Connectivity with an ESXi Host
+
+Enter Powershell (If not already in it) 
+* `pwsh` 
+
+Connect to .local by creating a variable 
+* `Connect-VIServer -Server vcenter.lily.local`
+
+<img width="580" height="272" alt="image" src="https://github.com/user-attachments/assets/72b4f469-3d70-4f7c-bdb4-e67ed18f5dda" />
+
+Show all current VMs (Just to see what is currently there)
+* `Get-VM`
+
+<img width="631" height="228" alt="image" src="https://github.com/user-attachments/assets/67684c57-2766-4d04-989a-19bd010e3b15" />
+
+## Create folders within vSphere
+
+Create 3 new VM and Template folders 
+
+<img width="780" height="277" alt="image" src="https://github.com/user-attachments/assets/e0296761-b50c-4685-a5e8-bcce3dde3a34" />
+
+Add the following Folders 
+* BASE VMs
+* LINKED VMs
+* PROD
+
+PROD will hold the already existing VMs
+
+<img width="283" height="345" alt="image" src="https://github.com/user-attachments/assets/117f4ef2-ab5b-4a23-8720-3789eff00fb2" />
+
+## How to manually make a Full Clone
+
+```
+#Make Variables to source the VM
+
+$vm = Get-VM -Name (VM here)
+$snapshot = Get-Snapshot -VM $vm -Name "Base"
+$vmhost = Get-VMHost -Name "192.168.3.224" 
+$ids = Get-DataStore -Name "datastore1" #Get-DataStore to check
+$linkedClone = "{0}.linked" -f $vm.name 
+
+#Create the tempory base image of the linked clone
+
+$linkedvm = New-VM -LinkedClone -Name $linkedClone -VM $vm -ReferenceSnapshot $snapshot -VMHost $vmhost -Datastore $ids
+
+#Create the Full VM from that temporary linked clone
+
+$newvm = New-VM -Name "(Name of Base Clone)" -VM $linkedvm -VMHost $vmhost -Datastore $ids
+
+#A new Snap Shot
+
+$newvm | new-Snapshot -Name "Base"
+
+#Cleanup the temporary linked clone
+
+$linkedvm | Remove-VM
+```
+
+## How to manually make a Linked Clone
+
+```
+#Gather Variables to source the VM
+
+$vm = Get-VM -Name (VM here)
+$snapshot = Get-Snapshot -VM $vm -Name "Base"
+$vmhost = Get-VMHost -Name "192.168.3.224" #Get-VMHost to find it
+$ids = Get-DataStore -Name "datastore1" #Get-DataStore to check
+
+#Name the Linked Clone
+
+$linkedclone = "(Name of Linked Clone)" 
+
+#Creating and snapshotting the linked clone 
+
+$linkedvm = New-VM -LinkedClone -Name $linkedclone -VM $vm -ReferenceSnapshot 
+$linkedvm | Get-NetworkAdapter | Set-NetworkAdapter -NetworkName 480-Interenal
+$snapshot -VMHost $vmhost -Datastore $ids 
+```
+
+## Create a ps1 script using the command for Full and Linked clones
+
+The full script is in the code section.
+* I had help with Natalie Eckles gitbook to make the script! 
+
+wget the raw image of the script and run it.
+* (Updates were not working with wget, so I just created a VMCloner.ps1 file and copy/pasted)
+* `./VMCloner.ps1`
+
+
+Create **Base and Linked** clones of the following VMs:
+* Ubuntu (480-MGMT-lily)
+* Vyos (480-FW-lily)
+* DC (480-DC01-lily)
+
+***
+
+## Troubleshooting
+
+Keep receiving an error message when trying to create Linked Clones
+
+<img width="606" height="260" alt="image" src="https://github.com/user-attachments/assets/f4a95487-b93c-463a-875e-0a4f29e366f5" />
+
+I have appeared to have added the correct spelling, but my Network Adapter is spelled wrong. So that means the correct spelling is unfortunately wrong. Whoops
+
+Went into ESXi and edited the port group to have the correct name! 
+
+
 
 
 
