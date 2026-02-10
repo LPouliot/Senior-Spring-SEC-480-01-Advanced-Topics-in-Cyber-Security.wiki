@@ -183,8 +183,43 @@ I have appeared to have added the correct spelling, but my Network Adapter is sp
 
 Went into ESXi and edited the port group to have the correct name! 
 
+<img width="596" height="267" alt="image" src="https://github.com/user-attachments/assets/314cfe02-b4ed-42ec-bb5f-913f0ed98dc3" />
 
+Then had to manually add my vms back to the correct Network Adapter 
 
+Checked to ensure it changed correctly
+
+<img width="617" height="141" alt="image" src="https://github.com/user-attachments/assets/93d022fb-c751-4c06-a766-64a77f5d1a24" />
+
+It works!
+
+<img width="710" height="195" alt="image" src="https://github.com/user-attachments/assets/143e9a62-16f9-4bd2-b137-c1338e251a34" />
+
+***
+
+## The Result:
+
+<img width="246" height="447" alt="image" src="https://github.com/user-attachments/assets/20e2ea3e-df0e-4620-a21b-3ede6dcdf456" />
+
+***
+
+## Deliverables (1 point)
+
+A professional video demonstration that shows the following deliverables.  Make sure to include voice. 
+
+## Technical Deliverables
+
+From 4.2
+* Deliverable 2.  Show the extracted base VMs from vyos, dc1, and ubuntu.  Show the code you used to perform that extraction with a sample run.
+
+4.3
+* Show the running linked clones. It should pick up a DHCP ip address on 480-WAN
+
+## Milestone Proof
+* Refer to the following [video](https://drive.google.com/file/d/11faQmK4z9Ys1sIVCFFboCJyU0FvIb245/view?usp=sharing).
+
+## Technical Documentation (1 point)
+* Include in your video a walkthrough of all the documentation created in support of this milestone to include a walkthrough of your chronological reflections.
 
 
 
