@@ -48,11 +48,6 @@ On AI usage: use AI if you choose, but implement & understand the code in the co
 
 ***
 
-## Checking MGMT Web Browser
-
-To connect to GitHub, check to see which browser is currently being used 
-
-<img width="552" height="40" alt="image" src="https://github.com/user-attachments/assets/20e7822b-3488-4a4f-8633-53757da5106a" />
 
 
 
