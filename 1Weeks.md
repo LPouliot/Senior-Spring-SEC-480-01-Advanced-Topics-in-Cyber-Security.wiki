@@ -38,7 +38,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 [Lab-04.1](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9004.1)
 
-[Lab-04.2](
+[Lab-04.2](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9004.2)
 
 ***
 ## Week 5: 
