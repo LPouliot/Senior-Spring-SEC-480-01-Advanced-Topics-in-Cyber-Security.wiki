@@ -160,6 +160,7 @@ $snapshot -VMHost $vmhost -Datastore $ids
 
 The full script is in the code section.
 * I had help with Natalie Eckles gitbook to make the script! 
+* Link [Here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/VMCloner.ps1)
 
 wget the raw image of the script and run it.
 * (Updates were not working with wget, so I just created a VMCloner.ps1 file and copy/pasted)
