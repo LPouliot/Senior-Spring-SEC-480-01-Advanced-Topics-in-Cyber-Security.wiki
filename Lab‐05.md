@@ -9,11 +9,17 @@ Powershell/PowerCLI is the mechanism we use to deploy and configure the virtual 
 ## Resources
 
 [Milestone Overview](https://drive.google.com/file/d/15UpcIXDwoxTvH3bPoyHC4niVGy1AntfZ/view?usp=sharing)
+
 [The 480.psm1 Module](https://drive.google.com/file/d/1kbNHpB3e33u4uKJHXUu23PisHxQAWj9y/view?usp=sharing)
+
 [The proof video](https://drive.google.com/file/d/1mGaN5aoO-dqDPvbd_bdeI_BjzShpi-8u/view?usp=sharing)
 
+--
+
 https://developer.broadcom.com/powercli/
+
 https://powercli-core.readthedocs.io/
+
 [Managed Object Browser Guide](https://samperrin.com/posts/how-to-use-the-vcenter-managed-object-browser/)	
 
 
