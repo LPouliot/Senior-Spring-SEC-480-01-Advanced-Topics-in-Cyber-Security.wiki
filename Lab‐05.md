@@ -40,7 +40,13 @@ Remove-VM (careful here!)
 
 ***
 
+## AI Use Policy 
 
+A word on collaboration and academic integrity.  This code should be your own work.  You are welcome to generally discuss this project and Powershell troubleshooting with others.  Sharing and writing of code with others is strictly prohibited.  If you borrow heavily from online resources or another student gives you the golden hint, please put a comment with credits to the appropriate author and a link to the source. Put this in code as well as your wiki documentation and mention it in your video deliverable.
+
+On AI usage: use AI if you choose, but implement & understand the code in the context of code you’ve started yourself. Comment on AI usage and explain code functionality in your own words. You must demonstrate in your demo that you understand code you’ve written through oral narration.
+
+***
 
 
 
