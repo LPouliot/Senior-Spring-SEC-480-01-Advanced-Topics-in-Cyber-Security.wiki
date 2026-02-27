@@ -48,6 +48,14 @@ On AI usage: use AI if you choose, but implement & understand the code in the co
 
 ***
 
+## VM Removal 
+
+Since the Base and Linked VMs from the last lab are not exactly needed yet, (and there is a script to quickly get them back), they are being removed for now. 
+* They have been removed from inventory 
+
+<img width="337" height="162" alt="image" src="https://github.com/user-attachments/assets/b0fe6319-8324-4397-b9aa-efbc5abc433d" />
+
+## vscode and powershell should already be installed and good to go 
 
 
 
