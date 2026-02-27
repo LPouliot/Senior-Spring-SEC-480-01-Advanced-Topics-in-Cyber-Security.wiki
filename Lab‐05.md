@@ -60,6 +60,14 @@ Since the Base and Linked VMs from the last lab are not exactly needed yet, (and
 vscode and powershell should already be installed and good to go 
 
 
+## Connecting Github
+
+Connect the Github for source control
+* Username and email config within VSCode
+
+`git config --global user.name "username"`
+
+`git config --global user.email "your.email@example.com"`
 
 
 
