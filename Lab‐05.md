@@ -55,7 +55,9 @@ Since the Base and Linked VMs from the last lab are not exactly needed yet, (and
 
 <img width="337" height="162" alt="image" src="https://github.com/user-attachments/assets/b0fe6319-8324-4397-b9aa-efbc5abc433d" />
 
-## vscode and powershell should already be installed and good to go 
+## Installations 
+
+vscode and powershell should already be installed and good to go 
 
 
 
