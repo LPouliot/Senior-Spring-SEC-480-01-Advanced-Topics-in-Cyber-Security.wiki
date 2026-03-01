@@ -76,6 +76,13 @@ Connect the Github for source control
 
 `git config --global user.email "your.email@example.com"`
 
+Set up a new SSH Authentication by generating a new key 
+* `ssh-keygen -t ed25519 -C "your_email@example.com"`
+
+Add the new key to GitHub, ensure it is the public key!
+
+Test and add SSH connection on vm side
+* `ssh -T git@github.com`
 
 
 
