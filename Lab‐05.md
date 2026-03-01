@@ -84,7 +84,8 @@ Add the new key to GitHub, ensure it is the public key!
 Test and add SSH connection on vm side
 * `ssh -T git@github.com`
 
-
+Clone the repo
+* `git clone git@github.com:username/repo-name.git`
 
 ## Building a module skeleton
 
