@@ -208,7 +208,26 @@ Strangely enough, I entered psd1 and changed the RootModule to psd1, saved, then
 
 *** 
 
+## Updating 480-Utils.psm1
 
+Creating a new function called 480Connect, which receives a parameter called $server.  * There is a variable within the function, representing the connection to VCenter, that will check to see if we are already connected to VCenter. 
+* If Else statement to see if there is already an established connection
+* * If a connection, state there is already one
+* * If not, connect to the VCenter server 
 
+```
+Function 480Connect([string] $server)
+{
+   $con = $global:DefaultVIServer
+   # Checking for connection
+   if ($conn){
+      $msg = "Already connected to: {0}" = -f $conn
+      Write-Host -ForegroundColor Green $msg 
+   )else(
+      $conn = Connect-VIServer -Server $server
+      # if this fails, Connect-VIServer will handle it
+   )
+}
+```
 
 
