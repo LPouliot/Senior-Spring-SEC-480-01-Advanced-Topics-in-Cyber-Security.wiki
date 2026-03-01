@@ -87,7 +87,78 @@ Test and add SSH connection on vm side
 Clone the repo
 * `git clone git@github.com:username/repo-name.git`
 
+Then enter the created repo 
+
+<img width="937" height="131" alt="image" src="https://github.com/user-attachments/assets/5679344c-dc96-4053-aef9-ba5858154682" />
+
+
 ## Building a module skeleton
+
+Create a new directory called Modules, then a directory within it called 480-Utils, and enter that as well.
+* `mkdir Modules`
+* cd into Modules
+* `mkdir 480-Utils`
+* Enter the new directory 
+
+## Creating a module manifest
+
+This is a text-based configuration file that serves as an identity card for a module, detailing its metadata, versioning, author, and required dependencies. 
+
+Enter PowerShell to use this command 
+* powershell
+* New-ModuleManifest -Path .\480-Utils.psd1 -Author 'LPouliot' -CompanyName 'SEC-480' -RootModule '480-Utils.psd1' -Description 'VSphere automation module for sec-480'
+
+<img width="938" height="135" alt="image" src="https://github.com/user-attachments/assets/ed2047d4-10de-4a18-b937-4c3e70418fc5" />
+
+Create an empty file called 480-Utils.psm1
+* `touch 480-Utils.psm1`
+
+Exit the two directories 
+
+Enter Visual Studio Code
+* `code .`
+
+## Visual Code time 
+
+Ensure to install PowerShell 
+
+Modules will hold all of the code 
+
+480-Utils.psd1 already holds some code 
+
+<img width="788" height="291" alt="image" src="https://github.com/user-attachments/assets/375ed46f-99ee-40ad-a687-cb605eaf9b00" />
+
+Will be working with 480-Utils.psm1 and adding some functions to it
+
+<img width="827" height="255" alt="image" src="https://github.com/user-attachments/assets/d7f5b987-603a-4a03-af54-83bdd0bf9943" />
+
+## Within 480-Utils.psm1
+
+Simple function for now 
+
+<img width="518" height="151" alt="image" src="https://github.com/user-attachments/assets/7932837a-5d38-4adc-81f3-42cab81844d3" />
+
+We need this module to be automatically loaded when Visual Studio Code is started
+
+We want a specific path for Visual Studio Code to read 
+
+<img width="856" height="156" alt="image" src="https://github.com/user-attachments/assets/2d7cc816-0721-429f-b7c0-942c8acb4818" />
+
+Time to adjust profile file to tell Visual Studio Code PowerShell where the modules are located.
+* `code $profile`
+
+<img width="866" height="337" alt="image" src="https://github.com/user-attachments/assets/0b77c88f-5e18-4df2-9896-a87517818909" />
+
+## Within Microsoft.VSCode_profile.ps1
+
+Enter code that will say that the current PS Module path is the same as the current PS Module path, plus the new GitHub module path that was recently made. 
+* `$env:PSModulePath = $env:PSModulePath + ":/home/admin/(name of git repo)/Modules"
+
+Save and close Visual Studio Code, then open up the program again
+
+Now should be good to go! 
+
+<img width="738" height="127" alt="image" src="https://github.com/user-attachments/assets/ada78311-2c1b-4234-8e90-b1326c83cc15" />
 
 
 
