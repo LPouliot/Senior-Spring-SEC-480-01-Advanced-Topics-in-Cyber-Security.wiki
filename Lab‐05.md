@@ -79,6 +79,10 @@ Connect the Github for source control
 
 
 
+## Building a module skeleton
+
+
+
 
 
 
