@@ -62,6 +62,13 @@ vscode and powershell should already be installed and good to go
 
 ## Connecting Github
 
+Ensuring everything is up to date 
+* `sudo apt update`
+
+Install Git
+* `sudo apt install git`
+
+
 Connect the Github for source control
 * Username and email config within VSCode
 
