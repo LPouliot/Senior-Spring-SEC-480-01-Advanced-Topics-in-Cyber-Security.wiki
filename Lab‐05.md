@@ -221,13 +221,16 @@ Function 480Connect([string] $server)
    $con = $global:DefaultVIServer
    # Checking for connection
    if ($conn){
-      $msg = "Already connected to: {0}" = -f $conn
+      $msg = "Already connected to: {0}" -f $conn
       Write-Host -ForegroundColor Green $msg 
-   )else(
+   }else{
       $conn = Connect-VIServer -Server $server
       # if this fails, Connect-VIServer will handle it
-   )
+   }
 }
 ```
+
+Import the module again and type out the function 
+
 
 
