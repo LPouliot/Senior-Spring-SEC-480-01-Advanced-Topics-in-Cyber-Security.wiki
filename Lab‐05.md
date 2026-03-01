@@ -160,12 +160,53 @@ Now should be good to go!
 
 <img width="738" height="127" alt="image" src="https://github.com/user-attachments/assets/ada78311-2c1b-4234-8e90-b1326c83cc15" />
 
+## Module Loading
+
+Now it's time to load 480-Utils the module up 
+* `Import-Module '480-Utils' -Force`
+
+Will be using `-Force` a lot, as it reloads the code and submits it again. A lot of code changes will take place, so this will be helpful. 
+
+## Troubleshooting 
+
+I have received this error while trying to import 480-Utils
+
+<img width="761" height="570" alt="image" src="https://github.com/user-attachments/assets/5a676b90-18c8-4925-a619-4719d3c9cc60" />
+
+Attempted closing PowerShell and restarting it, then trying the command again
+* However, this did not work 
+
+Within 480-Utils.psd1, changed the Script module or binary module file associated with his manifest to `480-Utils.psm1`
+
+<img width="717" height="61" alt="image" src="https://github.com/user-attachments/assets/053b5357-76b5-4ac2-86e5-312b6757c46a" />
+
+This worked! 
+* Although in the future, this may need to be changed. 
+
+<img width="753" height="77" alt="image" src="https://github.com/user-attachments/assets/133e31f3-5671-4abb-bcd3-e1eef295af20" />
 
 
+However, now the specific function is not working
 
+<img width="742" height="132" alt="image" src="https://github.com/user-attachments/assets/543a7a75-61aa-456f-aecf-679f571c9f57" />
 
+Checked the 480-Utils.psd1 file and functions to export is set as '*', which means everything
 
+<img width="642" height="65" alt="image" src="https://github.com/user-attachments/assets/058cbaad-3de2-4420-8721-bcac7e82eb86" />
 
+Going to comment it out and save to see if that will help. 
+* Unfortunately, this did not work
+
+Attempted to cd directly into the right directory and also Import-Module with the direct path, this did not work. 
+
+<img width="756" height="177" alt="image" src="https://github.com/user-attachments/assets/19310070-e2e1-44ea-86b6-d788c3329f91" />
+
+Strangely enough, I entered psd1 and changed the RootModule to psd1, saved, then changed it back to psm1 again, saved, then went back to psm1 and tried again.
+* Perhaps the file didn't completely save on the last attempt.
+
+<img width="826" height="107" alt="image" src="https://github.com/user-attachments/assets/daceb0c1-059a-4e00-a9d2-c627a74b1c0a" />
+
+*** 
 
 
 
