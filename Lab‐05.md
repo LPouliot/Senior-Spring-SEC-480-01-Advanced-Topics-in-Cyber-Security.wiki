@@ -239,7 +239,7 @@ And if it is run again
 
 <img width="751" height="91" alt="image" src="https://github.com/user-attachments/assets/5a2dce75-885c-4a9e-94fe-55ab4c659a13" />
 
-## Adding a JSON file
+## Adding a JSON file and Get-480Config Function within psm1
 
 This is important, as we may want to have a place to hold important information (such as "vcenter.lily.local" within the 480Connect command above). 
 
@@ -266,6 +266,11 @@ Then add the following to the psm1 file
 Testing the new command, once everything is configured 
 
 <img width="772" height="352" alt="image" src="https://github.com/user-attachments/assets/65b12a91-afda-4f5c-8745-ac835e4b48d4" />
+
+## Select VM Function 
+
+The following will be added to create a function that will grab all VMs within VCenter. 
+
 
 
 
