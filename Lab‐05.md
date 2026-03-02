@@ -296,5 +296,14 @@ The outcome of the changes is shown below:
 
 ## Adding the Linked and Full Clone Options
 
+Add functions to your 480Utils.psm1 module that allow you to do the following:
+* Create a linked or full clone
+* * Note, a full clone should be made from the "Base Snapshot" (which implies you create a temporary linked clone).  This is ideal for "live systems" that have a base snapshot in them like Server 2019 or vyos.
+* * A linked clone from the "Base" snapshot
 
+The script will be able to gather other parameters either interactively (Read-Host) or via your configuration file.
+* The esxi server on which this clone is to run
+* The datastore where the clone should be stored
+* It makes sense to ask the user the name of the new clone
 
+The code can be found within the code section of this repo. It will be an extension of the already existing files. 
