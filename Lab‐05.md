@@ -231,6 +231,42 @@ Function 480Connect([string] $server)
 ```
 
 Import the module again and type out the function 
+* `480Connect -server "vcenter.lily.local" 
+
+<img width="742" height="322" alt="image" src="https://github.com/user-attachments/assets/e7a033ea-d6ce-4095-afcd-7c5251ea35e7" />
+
+And if it is run again
+
+<img width="751" height="91" alt="image" src="https://github.com/user-attachments/assets/5a2dce75-885c-4a9e-94fe-55ab4c659a13" />
+
+## Adding a JSON file
+
+This is important, as we may want to have a place to hold important information (such as "vcenter.lily.local" within the 480Connect command above). 
+
+Create two files
+* 480-Driver.ps1
+* 480.json 
+
+The following input of 480-Driver.ps1 can be found within the code folder - here
+
+<img width="848" height="188" alt="image" src="https://github.com/user-attachments/assets/b109f66f-8a91-40b4-aef4-700c36f172a7" />
+
+<img width="785" height="197" alt="image" src="https://github.com/user-attachments/assets/f571354e-a7b9-4843-9422-e26fa4fe5306" />
+
+Time to focus on the JSON file, which will hold and pick parameters.
+
+The following input of 480-Driver.json can be found within the code folder - here
+
+<img width="562" height="145" alt="image" src="https://github.com/user-attachments/assets/98ccf0f9-60ee-41c1-8373-066bda4f17c2" />
+
+Then add the following to the psm1 file
+
+<img width="853" height="400" alt="image" src="https://github.com/user-attachments/assets/5e20b857-17ff-45a0-9090-f0634004c118" />
+
+Testing the new command, once everything is configured 
+
+<img width="772" height="352" alt="image" src="https://github.com/user-attachments/assets/65b12a91-afda-4f5c-8745-ac835e4b48d4" />
+
 
 
 
