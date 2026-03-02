@@ -247,7 +247,7 @@ Create two files
 * 480-Driver.ps1
 * 480.json 
 
-The following input of 480-Driver.ps1 can be found within the code folder - here
+The following input of 480-Driver.ps1:
 
 <img width="848" height="188" alt="image" src="https://github.com/user-attachments/assets/b109f66f-8a91-40b4-aef4-700c36f172a7" />
 
@@ -255,11 +255,11 @@ The following input of 480-Driver.ps1 can be found within the code folder - here
 
 Time to focus on the JSON file, which will hold and pick parameters.
 
-The following input of 480-Driver.json can be found within the code folder - here
+The following input of 480-Driver.json:
 
 <img width="562" height="145" alt="image" src="https://github.com/user-attachments/assets/98ccf0f9-60ee-41c1-8373-066bda4f17c2" />
 
-Then add the following to the psm1 file
+Then add the following to the psm1 file:
 
 <img width="853" height="400" alt="image" src="https://github.com/user-attachments/assets/5e20b857-17ff-45a0-9090-f0634004c118" />
 
