@@ -272,22 +272,25 @@ Testing the new command, once everything is configured
 The following will be added to create a function that will grab all VMs within VCenter. 
 
 There will be changes within the .psm1, .json, and .ps1 files. 
+* For the full image, take a look at the code section
 
 .psm1
 
+<img width="767" height="647" alt="image" src="https://github.com/user-attachments/assets/3101686b-3797-4d6f-be9d-02db4870f886" />
 
 
 .json
 
-
+<img width="543" height="160" alt="image" src="https://github.com/user-attachments/assets/b3db23d4-befd-4906-8416-754ac37b577a" />
 
 .ps1
 
+<img width="828" height="232" alt="image" src="https://github.com/user-attachments/assets/ec16c325-b903-4300-84c6-da4c91e55b33" />
 
 
 The outcome of the changes is shown below:
 
-
+<img width="873" height="467" alt="image" src="https://github.com/user-attachments/assets/194772a0-3f84-49e4-a253-a140c7786727" />
 
 ***
 
