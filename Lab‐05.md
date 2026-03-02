@@ -271,7 +271,27 @@ Testing the new command, once everything is configured
 
 The following will be added to create a function that will grab all VMs within VCenter. 
 
+There will be changes within the .psm1, .json, and .ps1 files. 
 
+.psm1
+
+
+
+.json
+
+
+
+.ps1
+
+
+
+The outcome of the changes is shown below:
+
+
+
+***
+
+## Adding the Linked and Full Clone Options
 
 
 
