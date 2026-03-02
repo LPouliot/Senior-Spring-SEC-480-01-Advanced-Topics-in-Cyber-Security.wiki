@@ -152,7 +152,7 @@ Time to adjust profile file to tell Visual Studio Code PowerShell where the modu
 ## Within Microsoft.VSCode_profile.ps1
 
 Enter code that will say that the current PS Module path is the same as the current PS Module path, plus the new GitHub module path that was recently made. 
-* `$env:PSModulePath = $env:PSModulePath + ":/home/admin/(name of git repo)/Modules"
+* `$env:PSModulePath = $env:PSModulePath + ":/home/admin/(name of git repo)/Modules"`
 
 Save and close Visual Studio Code, then open up the program again
 
