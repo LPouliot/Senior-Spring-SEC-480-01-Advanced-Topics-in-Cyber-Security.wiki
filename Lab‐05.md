@@ -59,6 +59,7 @@ Since the Base and Linked VMs from the last lab are not exactly needed yet, (and
 
 vscode and powershell should already be installed and good to go 
 
+*** 
 
 ## Connecting Github
 
@@ -91,6 +92,7 @@ Then enter the created repo
 
 <img width="937" height="131" alt="image" src="https://github.com/user-attachments/assets/5679344c-dc96-4053-aef9-ba5858154682" />
 
+***
 
 ## Building a module skeleton
 
@@ -99,6 +101,8 @@ Create a new directory called Modules, then a directory within it called 480-Uti
 * cd into Modules
 * `mkdir 480-Utils`
 * Enter the new directory 
+
+***
 
 ## Creating a module manifest
 
@@ -117,6 +121,8 @@ Exit the two directories
 
 Enter Visual Studio Code
 * `code .`
+
+***
 
 ## Visual Code time 
 
@@ -160,12 +166,16 @@ Now should be good to go!
 
 <img width="738" height="127" alt="image" src="https://github.com/user-attachments/assets/ada78311-2c1b-4234-8e90-b1326c83cc15" />
 
+***
+
 ## Module Loading
 
 Now it's time to load 480-Utils the module up 
 * `Import-Module '480-Utils' -Force`
 
 Will be using `-Force` a lot, as it reloads the code and submits it again. A lot of code changes will take place, so this will be helpful. 
+
+***
 
 ## Troubleshooting 
 
