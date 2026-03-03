@@ -16,6 +16,8 @@ We will also clone a new firewall for our environment and write additional 480 u
 
 Finally, we will get an initial setup for Ansible with Ansible Ping.
 
+***
+
 ## 6.1 BlueX Networking
 
 Extend 480-utils.psm1 to 
@@ -36,6 +38,8 @@ Extend 480-utils.psm1 to
 > May need to append [0] if multiple adapters and IP
 
 ### Deliverable 1.  Provide a demo of your two new functions Here's a sample [demo](https://drive.google.com/file/d/1dgpiTkjudn-wFGqUwO5aOlivpatoI4K9/view?usp=sharing)
+
+***
 
 ## 6.2 blueX-fw and more utility functions
 
@@ -61,6 +65,8 @@ Tips:
 * Get-NetworkAdapter
 * Set-NetworkAdapter
 * For loop for interfaces can let you specify which interfaces you want to set
+
+***
 
 ## 6.3 Ansible Ping
 
