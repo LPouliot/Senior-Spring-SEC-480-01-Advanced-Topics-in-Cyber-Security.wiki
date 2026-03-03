@@ -35,16 +35,42 @@ Extend 480-utils.psm1 to
 >
 > May need to append [0] if multiple adapters and IP
 
-## Deliverable 1.  Provide a demo of your two new functions Here's a sample [demo](https://drive.google.com/file/d/1dgpiTkjudn-wFGqUwO5aOlivpatoI4K9/view?usp=sharing)
+### Deliverable 1.  Provide a demo of your two new functions Here's a sample [demo](https://drive.google.com/file/d/1dgpiTkjudn-wFGqUwO5aOlivpatoI4K9/view?usp=sharing)
 
 ## 6.2 blueX-fw and more utility functions
 
+### Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blueX-fw
 
+Leave this VM powered off for now, in Milestone 6.2 we will be automating the vyos configuration with Ansble
 
+### Deliverable 3.  Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. 
 
+Add functions to start and stop VMs
 
+Tips: 
+* Powercli commands are Start-VM and Stop-VM
+* Make sure to call your function something different than the PowerCli command as it can cause issues
 
+### Deliverable 4.  Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, demonstrate this against the internal eth1 interface on fw-blue1. Here's a [demo](https://drive.google.com/file/d/1dlwClr738ZuB6vjhM4__ifof-lzh9bBg/view?usp=share_link) that covers Deliverables 2,3, and 4.
 
+Add a function (e.g. Called Set-Network)  that lets you set the network on the different interfaces on a VM
+
+Tips:
+* Potentially Useful Powercli commands
+* Get-VirtualNetwork
+* Get-NetworkAdapter
+* Set-NetworkAdapter
+* For loop for interfaces can let you specify which interfaces you want to set
+
+## 6.3 Ansible Ping
+
+### Deliverable 5.  Install ansible and show your first ansible ping.  Here's a sample ([demo](https://drive.google.com/file/d/1dI0I1PW9H_WdrSJV3v7wPZmCcrGzMsYX/view?usp=sharing))
+
+See Ansible Dependencies at: https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies
+
+As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  Do not put sensitive passwords, hashes or vault files in github.
+
+## Deliverable 7.  Provide a video overview of the github documentation, source code and reflections authored in support of this milestone.
 
 
 
