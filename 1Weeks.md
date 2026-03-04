@@ -62,7 +62,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 [Lab-07]
 
 ***
-## Week 8: 
+## Week 8: (technically lab/week 7)
 
 
 
