@@ -64,8 +64,6 @@ In this first of three parts of the course, we will investigate how a systems ad
 ***
 ## Week 8: (technically lab/week 7)
 
-[Lecture-08](
-
 [Lab-08](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%908)
 
 ***
