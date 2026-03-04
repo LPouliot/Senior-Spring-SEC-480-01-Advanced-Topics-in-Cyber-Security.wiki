@@ -18,6 +18,18 @@ Finally, we will get an initial setup for Ansible with Ansible Ping.
 
 ***
 
+## Videos
+
+[Milestone 6 - Overview](https://youtu.be/kuusfIjTZ8A)
+
+[Milestone 6.1 - Network Utility Functions](https://youtu.be/SFVOUPHLxvE)
+
+[Milestone 6.2 - Cloning, Networking and Starting fw-blue1](https://youtu.be/9mIGWcfDrIE)
+
+[Milestone 6.3 - Ansible Ping](https://youtu.be/u-PbcdSOk_U)
+
+***
+
 ## 6.1 BlueX Networking
 
 Extend 480-utils.psm1 to 
