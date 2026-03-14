@@ -62,6 +62,13 @@ Extend 480-utils.psm1 to
 
 ### Deliverable 2.  Use your cloning feature to create a new linked clone of your vyos base image called blueX-fw
 
+<img width="788" height="592" alt="image" src="https://github.com/user-attachments/assets/fe27cc81-9e86-49fa-956d-9307c344ebd3" />
+
+<img width="587" height="42" alt="image" src="https://github.com/user-attachments/assets/260f1797-3129-4d70-897d-f79909807570" />
+
+<img width="313" height="183" alt="image" src="https://github.com/user-attachments/assets/f38a6ce2-8837-409c-9172-301071a248fe" />
+
+
 Leave this VM powered off for now, in Milestone 6.2 we will be automating the vyos configuration with Ansble
 
 ### Deliverable 3.  Create a utility function within 480-utils.ps1 that will start a VM or VMs with by name. 
