@@ -30,6 +30,11 @@ Finally, we will get an initial setup for Ansible with Ansible Ping.
 
 ***
 
+## Some help!
+
+Natlie's GitHub proved to be very helpful and helped push my code in the right direction.
+* Thank you! :D
+
 ## 6.1 BlueX Networking
 
 Extend 480-utils.psm1 to 
