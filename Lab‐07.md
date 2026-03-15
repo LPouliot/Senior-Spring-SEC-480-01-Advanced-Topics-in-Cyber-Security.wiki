@@ -79,6 +79,10 @@ Tips:
 * Powercli commands are Start-VM and Stop-VM
 * Make sure to call your function something different than the PowerCli command as it can cause issues
 
+INFORMATION:
+* Had to move the new bluex-fw linked VM to the PROD folder, since it is the only folder connected within the JSON file, not the Linked or Full VM folders.
+* This may have to be changed in the future so VMs will not be moved around. 
+
 ### Deliverable 4.  Create a utility function called Set-Network within 480-utils.ps1 that sets a virtual machine network adapter to the network of your choice.  In your video, demonstrate this against the internal eth1 interface on fw-blue1. Here's a [demo](https://drive.google.com/file/d/1dlwClr738ZuB6vjhM4__ifof-lzh9bBg/view?usp=share_link) that covers Deliverables 2,3, and 4.
 
 Add a function (e.g. Called Set-Network)  that lets you set the network on the different interfaces on a VM
