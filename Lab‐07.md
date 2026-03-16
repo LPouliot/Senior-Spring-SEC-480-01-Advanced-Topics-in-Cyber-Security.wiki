@@ -119,6 +119,8 @@ ansible --version
 
 ## The CFG Document
 
+(This file already existed for me, but for documentation, this is how it is done)
+
 Writing a new document via the command line. Basically, asking for non-strict host key checking on Ansible.
 * Or else this will not work! 
 
