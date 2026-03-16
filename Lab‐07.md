@@ -162,6 +162,12 @@ Things done:
 
 <img width="865" height="180" alt="image" src="https://github.com/user-attachments/assets/2746d2f5-8281-4bae-aaa9-99000b3131f6" />
 
+## bluex-fw specs
+
+Taken from the GetIP function
+>
+> IP Address - 10.0.17.200
+
 
 ## Mentions 
 
