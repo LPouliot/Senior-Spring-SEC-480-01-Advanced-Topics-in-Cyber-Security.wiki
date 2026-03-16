@@ -137,6 +137,11 @@ As mentioned in the video, the bluex-fw must be configured
 
 Will be following the SP26 - SYS480 Network and Hypervisor Assignments to find the correct assignments, and will be following past documentation to configure this completely.  
 
+Assignments: 	
+> fw-bluex(eth0) 480-WAN - 10.0.17.200
+>
+> fw-bluex(eth1) BLUEX-LAN - 10.0.5.2
+
 ## Mentions 
 
 As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  
