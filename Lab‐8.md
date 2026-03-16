@@ -60,6 +60,17 @@ Ran into an error when trying to run the following command:
 
 <img width="877" height="457" alt="image" src="https://github.com/user-attachments/assets/ae1af2f9-0210-4b1b-b8ae-fd648def0ae8" />
 
+I believe that the error is from `inventories/fw-blue1-vars.txt`
+* Since I am already running from the inventory directory 
+
+<img width="857" height="47" alt="image" src="https://github.com/user-attachments/assets/27db3d90-a3d3-43e3-9a1b-af19f5a3f281" />
+
+Attempting to try the command with the correction. 
+
+Fixed!
+
+<img width="867" height="502" alt="image" src="https://github.com/user-attachments/assets/7d119835-fc4b-43fb-b0f2-f9d9bbef69aa" />
+
 
 
 
