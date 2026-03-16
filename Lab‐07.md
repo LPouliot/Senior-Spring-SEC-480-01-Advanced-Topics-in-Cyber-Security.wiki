@@ -142,6 +142,13 @@ Assignments:
 >
 > fw-bluex(eth1) BLUEX-LAN - 10.0.5.2
 
+Things done:
+* Changed eth0 and eth1
+* Added descriptions to eth0 and eth1
+
+<img width="857" height="177" alt="image" src="https://github.com/user-attachments/assets/7b0d04ae-fd46-4ae4-b1cc-e27d31f53ed4" />
+
+
 ## Mentions 
 
 As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  
