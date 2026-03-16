@@ -141,12 +141,26 @@ Assignments:
 > fw-bluex(eth0) 480-WAN - 10.0.17.200
 >
 > fw-bluex(eth1) BLUEX-LAN - 10.0.5.2
+>
+> Default Gateway - 10.0.17.2
+>
+> Nameserver - 10.0.17.4 
+>
+> Domain resolution - 10.0.17.2
+>
+> Allow forwarding from - 10.0.5.0/24
 
 Things done:
 * Changed eth0 and eth1
 * Added descriptions to eth0 and eth1
+* Set the default gateway
+* Configure the domain name server/name controller
+* Set DNS forwarding
+* Set the listen request for domain resolution 
+* Create NAT Rules 
+* Change hostname to `bluex-fw`
 
-<img width="857" height="177" alt="image" src="https://github.com/user-attachments/assets/7b0d04ae-fd46-4ae4-b1cc-e27d31f53ed4" />
+<img width="865" height="180" alt="image" src="https://github.com/user-attachments/assets/2746d2f5-8281-4bae-aaa9-99000b3131f6" />
 
 
 ## Mentions 
