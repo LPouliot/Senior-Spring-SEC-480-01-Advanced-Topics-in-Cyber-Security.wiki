@@ -114,6 +114,9 @@ sudo apt install ansible
 ansible --version
 ```
 
+<img width="987" height="240" alt="image" src="https://github.com/user-attachments/assets/c6d14dbe-823d-487e-b723-bcf318730856" />
+
+
 ## The CFG Document
 
 Writing a new document via the command line. Basically, asking for non-strict host key checking on Ansible.
@@ -125,6 +128,8 @@ cat >> ~/.ansible.cfg << EOF
 host_key_checking = false
 EOF
 ```
+
+<img width="552" height="87" alt="image" src="https://github.com/user-attachments/assets/0e578e07-67a9-4fec-9225-6dff1e0a0fd4" />
 
 
 As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  
