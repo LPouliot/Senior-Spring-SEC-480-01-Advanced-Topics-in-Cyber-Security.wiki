@@ -181,7 +181,7 @@ As we use Ansible more moving forward, I want you all to keep security in mind. 
 
 **Do not put sensitive passwords, hashes or vault files in github.**
 
-## Deliverable 7.  Provide a video overview of the github documentation, source code and reflections authored in support of this milestone.
+## Deliverable 6.  Provide a video overview of the github documentation, source code and reflections authored in support of this milestone.
 
 <img width="877" height="512" alt="image" src="https://github.com/user-attachments/assets/c6f34152-3a51-48b9-b370-33f60dda6799" />
 
