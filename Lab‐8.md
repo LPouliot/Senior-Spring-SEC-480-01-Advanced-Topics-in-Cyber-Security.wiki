@@ -38,14 +38,14 @@ interfaces {
 
 ## Playbook Requirements 
 
-Prompts the user for a new Vyos password
-* Sets that raw password to a sha512 hash implemented into your [jinja template](https://jinja.palletsprojects.com/en/stable/)
-
-Copys your desired Vyos config (make sure it’s been changed from your original config to match the blue network IPs!)
-
-Restarts the box with continuity of the previously run command using sleep
-
-From there, you should be able to SSH into your newly configured box!
+> Prompts the user for a new Vyos password
+>  * Sets that raw password to a sha512 hash implemented into your [jinja template](https://jinja.palletsprojects.com/en/stable/)
+>
+> Copy your desired Vyos config (make sure it’s been changed from your original config to match the blue network IPs!)
+>
+> Restarts the box with continuity of the previously run command using sleep
+>
+> From there, you should be able to SSH into your newly configured box!
 
 In your demo, you should hopefully be able to show your playbook running successfully (showing ‘changes’ from ansible plays) and then immediately ssh into your newly configured box to show IP. 
 
