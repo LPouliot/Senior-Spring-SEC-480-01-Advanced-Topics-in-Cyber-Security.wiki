@@ -131,6 +131,13 @@ EOF
 
 <img width="552" height="87" alt="image" src="https://github.com/user-attachments/assets/0e578e07-67a9-4fec-9225-6dff1e0a0fd4" />
 
+## bluex-fw configuration
+
+As mentioned in the video, the bluex-fw must be configured
+
+Will be following the SP26 - SYS480 Network and Hypervisor Assignments to find the correct assignments, and will be following past documentation to configure this completely.  
+
+## Mentions 
 
 As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  
 
