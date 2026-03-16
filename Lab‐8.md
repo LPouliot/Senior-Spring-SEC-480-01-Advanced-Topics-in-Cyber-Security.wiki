@@ -54,5 +54,14 @@ In your demo, you should hopefully be able to show your playbook running success
 
 **Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  Do not put sensitive passwords, hashes or vault files in github.**
 
+## Troubleshooting 
+
+Ran into an error when trying to run the following command:
+
+<img width="877" height="457" alt="image" src="https://github.com/user-attachments/assets/ae1af2f9-0210-4b1b-b8ae-fd648def0ae8" />
+
+
+
+
 
 
