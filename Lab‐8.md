@@ -17,6 +17,9 @@ Your demo should show:
 
 ### `Make sure to take snapshot of FW-Blue1 called “before-ansible” because chances are you may need to revert!`
 
+<img width="1074" height="687" alt="image" src="https://github.com/user-attachments/assets/830357b3-06ab-48dd-8a89-3bfe9c4dc1ec" />
+
+
 Ssh to fw-blue1 and do a “show configure” 
 * make a raw text copy of that to use as the basis for `config.boot.j2`
 
@@ -50,3 +53,6 @@ interfaces {
 In your demo, you should hopefully be able to show your playbook running successfully (showing ‘changes’ from ansible plays) and then immediately ssh into your newly configured box to show IP. 
 
 **Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  Do not put sensitive passwords, hashes or vault files in github.**
+
+
+
