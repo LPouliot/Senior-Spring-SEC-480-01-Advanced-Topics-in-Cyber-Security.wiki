@@ -105,9 +105,31 @@ Tips:
 
 ### Deliverable 5.  Install ansible and show your first ansible ping.  Here's a sample ([demo](https://drive.google.com/file/d/1dI0I1PW9H_WdrSJV3v7wPZmCcrGzMsYX/view?usp=sharing))
 
-See Ansible Dependencies at: https://greenmountaincyber.com/docs/topics/vmware/powercli/xubuntu-dependencies
+## Ansible Dependencies
+```
+sudo apt install sshpass python3-paramiko git
+sudo apt-add-repository ppa:ansible/ansible
+sudo apt update
+sudo apt install ansible
+ansible --version
+```
 
-As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  Do not put sensitive passwords, hashes or vault files in github.
+## The CFG Document
+
+Writing a new document via the command line. Basically, asking for non-strict host key checking on Ansible.
+* Or else this will not work! 
+
+```
+cat >> ~/.ansible.cfg << EOF                                                               
+[defaults]
+host_key_checking = false
+EOF
+```
+
+
+As we use Ansible more moving forward, I want you all to keep security in mind. Ensure all playbooks, all inventories, templates, deployment files, configurations are synced up with Github and that your tech journal and associated reflections truly capture your progress and your technical steps for this milestone.  
+
+**Do not put sensitive passwords, hashes or vault files in github.**
 
 ## Deliverable 7.  Provide a video overview of the github documentation, source code and reflections authored in support of this milestone.
 
