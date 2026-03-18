@@ -16,6 +16,8 @@ New password has been set
 
 ## 7.1 Create a Rocky 9.1 Base VM
 
+Create a [Rocky Linux](https://rockylinux.org/download) Minimal Base VM (be sure to select minimal on the download page), you should have enough information to make this happen. Make sure it is thin provisioned.  The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
+
 
 
 
