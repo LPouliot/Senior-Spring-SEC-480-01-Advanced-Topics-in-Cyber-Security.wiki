@@ -29,42 +29,42 @@ In this first of three parts of the course, we will investigate how a systems ad
 ***
 ## Week 3: 
 
-[Lab-03.1](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9003.1)
+[Milestone 2.1 - AD](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9003.1)
 
-[Lab-03.2](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9003.2)
+[Milestone 2.2 - vCenter](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9003.2)
 
 ***
 ## Week 4: 
 
-[Lab-04.1](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9004.1)
+[Milestone 3 - vCenter Cont. (SSO Integration)](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9004.1)
 
-[Lab-04.2](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9004.2)
+[Milestone 4 - PowerCLI and Linked Clones](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9004.2)
 
 ***
 ## Week 5: 
 
 [Lecture-05](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9005)
 
-[Lab-05](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9005)
+[Milestone 5 - 480-utils.psm1](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9005)
 
 ***
 ## Week 6: (still lab/week 5)
 
 [Lecture-05](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9005)
 
-[Lab-05](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9005)
+[Milestone 5 - 480-utils.psm1](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9005)
 
 ***
-## Week 7: (technically lab/week 6)
+## Week 7: 
 
 [Lecture-07](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9006)
 
-[Lab-07](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9007)
+[Milestone 6 - Blue Network and vyos Provisioning with Ansible](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9007)
 
 ***
-## Week 8: (technically lab/week 6.2)
+## Week 8: 
 
-[Lab-08](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%908)
+[Milestone 6 - Part 2 - Vyos Provisioning with Ansible](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%908)
 
 ***
 ## Week 9: SPRING BREAK
@@ -72,7 +72,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 
 ***
-## Week 10: (technically week 7) 
+## Week 10: 
 
 [Ansible Decode](
 
