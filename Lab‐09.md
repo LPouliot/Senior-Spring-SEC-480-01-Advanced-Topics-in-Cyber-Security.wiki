@@ -1,5 +1,8 @@
 # Milestone 7 - Deploying & Post Provisioning of BlueX Linux Servers
 
+<img width="345" height="436" alt="image" src="https://github.com/user-attachments/assets/d247b9a5-8311-42f6-a3c6-80b29f99ff19" />
+
+
 In this module, we will be deploying 5 linux servers directly to a DHCP enabled BlueX LAN:
 (3 Rocky Linux and 2 Ubuntu).  Network configuration on FW-Blue1 will be adjusted similarly to the way we provision vyos.  We will then adjust the networking configuration on 5 linux hosts.
 
