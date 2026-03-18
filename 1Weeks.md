@@ -14,7 +14,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 [Lecture](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9001)
 
-[Lab-01](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9001)
+[Intro to Hypervisors](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9001)
 
 
 ***
@@ -24,7 +24,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 [Lecture](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9002)
 
-[Lab-02](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9002)
+[Milestone 1 - Bare Metal ESXI Setup](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9002)
 
 ***
 ## Week 3: 
@@ -62,7 +62,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 [Lab-07](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9007)
 
 ***
-## Week 8: (technically lab/week 7)
+## Week 8: (technically lab/week 6.2)
 
 [Lab-08](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%908)
 
@@ -72,8 +72,11 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 
 ***
-## Week 10: 
+## Week 10: (technically week 7) 
 
+[Ansible Decode](
+
+[Milestone 7 - Deploying and Post Provisioning of BlueX Linux Servers]
 
 
 ***
