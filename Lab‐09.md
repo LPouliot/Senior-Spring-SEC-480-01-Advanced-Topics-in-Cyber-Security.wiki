@@ -28,9 +28,7 @@ As I am paranoid, I will be backing up all of my host-level configurations.
 * Entered Root from my main computer cmd
 * Entered the two commands to gain the URL.
 
-<img width="1335" height="510" alt="image" src="https://github.com/user-attachments/assets/ce446a9d-5862-40b8-9752-6dd20b90a7a7" />
-
-The following URL within the image above:
+The following URL from running the two commands:
 * `http://*/downloads/52e138f0-2697-8e71-a0c9-b0db7a97bce2/configBundle-super24.tgz`
 * Paste the URL into the browser, and it'll directly download the backup files. Ensure to replace the * in the address with the ESXi IP.
 
