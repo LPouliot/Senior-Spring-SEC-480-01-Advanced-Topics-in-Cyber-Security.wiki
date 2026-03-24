@@ -16,6 +16,15 @@ My lily-adm account password has expired!
 
 New password has been set
 
+## Solving for Expired ESXI License 
+
+<img width="418" height="42" alt="image" src="https://github.com/user-attachments/assets/3608be4e-a0ed-4c1a-9f8e-19b6707d5dfe" />
+
+Seraphim Gerber's documentation will help solve this! 
+* Link found [here](https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Extending-ESXi-Host-Trial-License)
+
+
+
 
 ## 7.1 Create a Rocky 9.1 Base VM
 
