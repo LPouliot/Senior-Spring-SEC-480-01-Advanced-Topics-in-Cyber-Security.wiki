@@ -20,10 +20,24 @@ New password has been set
 
 <img width="418" height="42" alt="image" src="https://github.com/user-attachments/assets/3608be4e-a0ed-4c1a-9f8e-19b6707d5dfe" />
 
-Seraphim Gerber's documentation will help solve this! 
+Seraphim Gerber's documentation will help solve this! (thank you!!)
 * Link found [here](https://github.com/seraphimgerber/SEC-480-Advanced-Topics-in-Cyber-Security/wiki/Extending-ESXi-Host-Trial-License)
 
+As I am paranoid, I will be backing up all of my host-level configurations.
+* Enabled SSH
+* Entered Root from my main computer cmd
+* Entered the two commands to gain the URL.
 
+<img width="1335" height="510" alt="image" src="https://github.com/user-attachments/assets/ce446a9d-5862-40b8-9752-6dd20b90a7a7" />
+
+The following URL within the image above:
+* `http://*/downloads/52e138f0-2697-8e71-a0c9-b0db7a97bce2/configBundle-super24.tgz`
+* Paste the URL into the browser, and it'll directly download the backup files. Ensure to replace the * in the address with the ESXi IP.
+
+Note that if you wanted to import the backup file, all you'd have to do is SCP it into your ESXi's /tmp/ directory and run the following command:
+* `vim-cmd hostsvc/firmware/restore_config /tmp/configBundle-[hostname].tgz`
+ 
+Then, take the steps to reset the ESXi Trial License
 
 
 ## 7.1 Create a Rocky 9.1 Base VM
