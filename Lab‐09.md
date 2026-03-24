@@ -37,6 +37,11 @@ Note that if you wanted to import the backup file, all you'd have to do is SCP i
  
 Then, take the steps to reset the ESXi Trial License
 
+New Date:
+
+<img width="823" height="52" alt="image" src="https://github.com/user-attachments/assets/88426dd3-c04e-460c-a08a-2ee92908f185" />
+
+
 
 ## 7.1 Create a Rocky 9.1 Base VM
 
