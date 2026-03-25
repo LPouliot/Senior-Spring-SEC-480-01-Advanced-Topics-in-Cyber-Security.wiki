@@ -102,6 +102,8 @@ The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/ma
 Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE network IP space (10.0.5.0/24) is routed to the fw-blue1's eth0 interface
 * You can just console/ssh into 480-FW to create the static rule- no need to get fancy!
 
+<img width="661" height="324" alt="image" src="https://github.com/user-attachments/assets/66e6197b-229f-429d-a078-ac6a18813a11" />
+
 
 
 
