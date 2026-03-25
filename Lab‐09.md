@@ -59,6 +59,8 @@ Create a [Rocky Linux](https://rockylinux.org/download) Minimal Base VM (be sure
 The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
 
 
+The following link [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9002) for lab-02 should go over the steps to creating a VM within the ESXI host.
+
 
 
 
