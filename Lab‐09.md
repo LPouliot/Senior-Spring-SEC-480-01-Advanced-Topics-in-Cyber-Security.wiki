@@ -41,6 +41,15 @@ New Date:
 
 <img width="823" height="52" alt="image" src="https://github.com/user-attachments/assets/88426dd3-c04e-460c-a08a-2ee92908f185" />
 
+## For vSphere 
+
+Removed the 192.168.3.224 server from inventory 
+
+Added the same host again
+
+<img width="1112" height="580" alt="image" src="https://github.com/user-attachments/assets/e55208e3-f105-4e8c-adff-31d0b3b7eaa3" />
+
+
 
 
 ## 7.1 Create a Rocky 9.1 Base VM
