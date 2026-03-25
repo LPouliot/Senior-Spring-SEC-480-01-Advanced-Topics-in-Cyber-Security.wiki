@@ -56,12 +56,33 @@ Added the same host again
 
 Create a [Rocky Linux](https://rockylinux.org/download) Minimal Base VM (be sure to select minimal on the download page), you should have enough information to make this happen. Make sure it is thin provisioned.  
 
-The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
-
-
 The following link [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9002) for lab-02 should go over the steps to creating a VM within the ESXI host.
 
+Adding the new Rocky Linux Download to the DataStorage folder:
 
+<img width="624" height="220" alt="image" src="https://github.com/user-attachments/assets/58591427-e335-404c-9e7b-a9c08b280e2a" />
+
+
+Specs: 
+> Linux - Rocky Linux (64-bit)
+>
+> Datastore 2
+>
+> CPU - 2
+>
+> Memory - 3 GB
+>
+> HardDisk - 25 GB
+>
+> Thin Provision
+>
+> Network adapter 1 - 480-Internal
+
+<img width="644" height="238" alt="image" src="https://github.com/user-attachments/assets/c872ff2d-560f-4f37-a4f9-5763aae3c634" />
+
+<img width="638" height="213" alt="image" src="https://github.com/user-attachments/assets/4395901b-67b1-4c17-9892-592ba1bd730f" />
+
+The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
 
 
 
