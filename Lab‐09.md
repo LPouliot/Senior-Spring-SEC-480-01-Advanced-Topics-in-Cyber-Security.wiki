@@ -110,7 +110,9 @@ Setting the static route
 <img width="376" height="157" alt="image" src="https://github.com/user-attachments/assets/a577c091-d68b-493d-aaad-2364311e9a0a" />
 
 
+## Ansible Book Creation 
 
+Using an ansible playbook, create the DHCP pool on fw-blue1
 
 
 
