@@ -82,6 +82,8 @@ Specs:
 
 <img width="638" height="213" alt="image" src="https://github.com/user-attachments/assets/4395901b-67b1-4c17-9892-592ba1bd730f" />
 
+## Within Base Rocky VM
+
 The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
 
 
