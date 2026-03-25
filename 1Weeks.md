@@ -82,8 +82,9 @@ In this first of three parts of the course, we will investigate how a systems ad
 ***
 ## Week 11: 
 
+[Lecture-11](
 
-
+[Milestone 8]
 
 ***
 ## Week 12: 
