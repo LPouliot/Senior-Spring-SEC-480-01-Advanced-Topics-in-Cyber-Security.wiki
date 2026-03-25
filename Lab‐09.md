@@ -84,6 +84,17 @@ Specs:
 
 ## Within Base Rocky VM
 
+Setting the network connection:
+* `nmtui`
+
+<img width="633" height="278" alt="image" src="https://github.com/user-attachments/assets/025e8b65-5e90-41e2-839c-ffd93484cac4" />
+
+Setting Rocky Hostname:
+
+<img width="448" height="125" alt="image" src="https://github.com/user-attachments/assets/f53bfa78-1b3e-44ce-a318-e7e4a8faeeee" />
+
+
+
 The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
 
 
