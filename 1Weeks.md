@@ -74,7 +74,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 ***
 ## Week 10: 
 
-[Ansible Decode](
+[Ansible Decode](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009.1)
 
 [Milestone 7 - Deploying and Post Provisioning of BlueX Linux Servers](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009)
 
