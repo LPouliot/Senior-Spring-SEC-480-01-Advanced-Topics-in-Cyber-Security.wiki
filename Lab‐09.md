@@ -104,6 +104,7 @@ Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE n
 
 <img width="661" height="324" alt="image" src="https://github.com/user-attachments/assets/66e6197b-229f-429d-a078-ac6a18813a11" />
 
+<img width="648" height="292" alt="image" src="https://github.com/user-attachments/assets/935ceead-71f4-4439-ac71-f7ea3100c434" />
 
 
 
