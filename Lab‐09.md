@@ -114,7 +114,46 @@ Setting the static route
 
 Using an ansible playbook, create the DHCP pool on fw-blue1
 
+Couple of tasks:
+* **Inventory file:** Using .yml instead of txt for the inventory file. Just a different way to store the variables for the playbook and is a bit more scalable than .txt
+* **Playbook file:** For this milestone, you will use the ansible vyos modules to write commands to fw-blue1. (as opposed to the the last milestone where we replaced the config file)
+* * To have ansible run vyos commands (e.g. something like “show version” can use the ansible [vyos_command module](https://docs.ansible.com/ansible/latest/collections/vyos/vyos/vyos_command_module.html#ansible-collections-vyos-vyos-vyos-command-module) for relevant tasks
+* * To have ansible add/remove “lines” from the vyos configuration, can use the ansible [vyos_config module](https://docs.ansible.com/ansible/latest/collections/vyos/vyos/vyos_config_module.html)
+* * Tips: Here is an example of a DHCP server config for vyos - just to save you some time from looking up the commands. BLUE1 is the name given to the network just to help with the configuration
+* * So, you should be able to figure out the command for each line, e.x, _set service dhcp-server shared-network-name BLUE1 subnet 10.0.5.0/24 lease 86400_
 
+```
+service {
+     dhcp-server {
+         global-parameters "local-address 10.0.5.2"
+         shared-network-name BLUE1 {
+             authoritative
+             subnet 10.0.5.0/24 {
+                 default-router 10.0.5.2
+                 domain-name blue1.local
+                 lease 86400
+                 name-server 10.0.5.5
+                 range BLUE1--POOL {
+                     start 10.0.5.75
+                     stop 10.0.5.125
+                 }
+             }
+         }
+     }
+
+```
+
+**Demonstration Video** 
+* [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing) 
+
+## Creating Rocky Machines
+
+Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
+
+**Demonstration Video**
+* [video](https://drive.google.com/file/d/1RNTUu_Q8oMyByCox28Hg1iCUROOlb4vO/view?usp=sharing)
+
+## Deliverable 1.  Video demonstration of the use of your Get-IPs function to display the dhcp assigned ips of rocky 1 - 3.  Walk through all documentation associated with 7.2.
 
 
 
