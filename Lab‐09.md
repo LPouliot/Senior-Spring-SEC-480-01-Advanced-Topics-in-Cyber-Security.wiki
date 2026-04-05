@@ -124,7 +124,7 @@ Couple of tasks:
 * * Tips: BLUE1 is the name given to the network just to help with the configuration
 * * So, you should be able to figure out the command for each line, e.x, _set service dhcp-server shared-network-name BLUE1 subnet 10.0.5.0/24 lease 86400_
 
-<img width="2196" height="855" alt="image" src="https://github.com/user-attachments/assets/9590a7fa-7805-424f-8a48-28a475adc06c" />
+<img width="2220" height="869" alt="image" src="https://github.com/user-attachments/assets/f1692433-2695-495b-afa4-b4ece299a421" />
 
 
 **Demonstration Video** 
