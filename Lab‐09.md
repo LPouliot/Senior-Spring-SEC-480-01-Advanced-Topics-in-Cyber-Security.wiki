@@ -120,6 +120,10 @@ Couple of tasks:
 * **Inventory file:** Using .yml instead of txt for the inventory file. Just a different way to store the variables for the playbook and is a bit more scalable than .txt
 
 * **Playbook file:** For this milestone, you will use the ansible vyos modules to write commands to fw-blue1. (as opposed to the the last milestone where we replaced the config file)
+* * Added an extra MAC since there are two MAC addresses within Bluex Vyos
+
+<img width="1025" height="659" alt="image" src="https://github.com/user-attachments/assets/1e899d07-486f-4a25-91ca-854e66267de6" />
+
 
 * * To have ansible run vyos commands (e.g. something like “show version” can use the ansible [vyos_command module](https://docs.ansible.com/ansible/latest/collections/vyos/vyos/vyos_command_module.html#ansible-collections-vyos-vyos-vyos-command-module) for relevant tasks
 * * To have ansible add/remove “lines” from the vyos configuration, can use the ansible [vyos_config module](https://docs.ansible.com/ansible/latest/collections/vyos/vyos/vyos_config_module.html)
