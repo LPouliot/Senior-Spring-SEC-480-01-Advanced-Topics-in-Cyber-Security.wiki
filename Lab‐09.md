@@ -121,29 +121,11 @@ Couple of tasks:
 
 * * To have ansible run vyos commands (e.g. something like “show version” can use the ansible [vyos_command module](https://docs.ansible.com/ansible/latest/collections/vyos/vyos/vyos_command_module.html#ansible-collections-vyos-vyos-vyos-command-module) for relevant tasks
 * * To have ansible add/remove “lines” from the vyos configuration, can use the ansible [vyos_config module](https://docs.ansible.com/ansible/latest/collections/vyos/vyos/vyos_config_module.html)
-* * Tips: Here is an example of a DHCP server config for vyos - just to save you some time from looking up the commands. BLUE1 is the name given to the network just to help with the configuration
+* * Tips: BLUE1 is the name given to the network just to help with the configuration
 * * So, you should be able to figure out the command for each line, e.x, _set service dhcp-server shared-network-name BLUE1 subnet 10.0.5.0/24 lease 86400_
 
-```
-service {
-     dhcp-server {
-         global-parameters "local-address 10.0.5.2"
-         shared-network-name BLUE1 {
-             authoritative
-             subnet 10.0.5.0/24 {
-                 default-router 10.0.5.2
-                 domain-name blue1.local
-                 lease 86400
-                 name-server 10.0.5.5
-                 range BLUE1--POOL {
-                     start 10.0.5.75
-                     stop 10.0.5.125
-                 }
-             }
-         }
-     }
+<img width="2196" height="855" alt="image" src="https://github.com/user-attachments/assets/9590a7fa-7805-424f-8a48-28a475adc06c" />
 
-```
 
 **Demonstration Video** 
 * [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing) 
