@@ -136,6 +136,8 @@ Couple of tasks:
 **Demonstration Video** 
 * [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing) 
 
+***
+
 # Troubleshooting
 
 My license isn't working anymore :[ 
@@ -153,10 +155,11 @@ Two things happened:
 
 Entered the administrator within vSphere and tried to reboot it, but it still failed.
  
-`SOLUTION:`
+## `SOLUTION:`
 
 Had to search the internet for some new licenses to use, since that old one failed badly
 
+***
 
 ## Creating Rocky Machines
 
