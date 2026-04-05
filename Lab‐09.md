@@ -136,6 +136,21 @@ Couple of tasks:
 **Demonstration Video** 
 * [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing) 
 
+# Troubleshooting
+
+My license isn't working anymore :[ 
+
+I attempted to follow the instructions above.
+
+Two things happened:
+* There is a new license expiration date
+* Attempting to re-add the host is failing with an alert complaining about the license.
+
+<img width="698" height="290" alt="image" src="https://github.com/user-attachments/assets/a3ef3585-9da1-4731-a2ba-33ab47ec490d" />
+
+Entered the administrator within vSphere and tried to reboot it, but it still failed.
+ 
+
 ## Creating Rocky Machines
 
 Using your version of 480-utils, create 3 rocky linked clones that land on the BLUE network, picking up a DHCP address.
