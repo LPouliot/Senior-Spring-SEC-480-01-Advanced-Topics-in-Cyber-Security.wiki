@@ -147,13 +147,16 @@ Two things happened:
 
 <img width="939" height="68" alt="image" src="https://github.com/user-attachments/assets/7b6a2693-23ce-418f-80bb-03ed42ba2451" />
 
-
 * Attempting to re-add the host is failing with an alert complaining about the license.
 
 <img width="698" height="290" alt="image" src="https://github.com/user-attachments/assets/a3ef3585-9da1-4731-a2ba-33ab47ec490d" />
 
 Entered the administrator within vSphere and tried to reboot it, but it still failed.
  
+`SOLUTION:`
+
+Had to search the internet for some new licenses to use, since that old one failed badly
+
 
 ## Creating Rocky Machines
 
