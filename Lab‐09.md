@@ -112,7 +112,7 @@ Setting the static route
 
 ## Ansible Book Creation 
 
-**(Huge thanks for Natalie and their github notes with the code!!)**
+**`(Huge thanks for Natalie and their github notes with the code!!)`**
 
 Using an ansible playbook, create the DHCP pool on fw-blue1
 
