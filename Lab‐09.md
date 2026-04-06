@@ -8,6 +8,8 @@ In this module, we will be deploying 5 linux servers directly to a DHCP enabled 
 
 `*10.0.5.5 may be used in some of these demos/configs - we haven’t set that up yet`
 
+***
+
 ## Trouble with signing into vSphere client 
 
 My lily-adm account password has expired! 
@@ -15,6 +17,8 @@ My lily-adm account password has expired!
 <img width="456" height="686" alt="image" src="https://github.com/user-attachments/assets/812fbb5d-5865-46ae-a6ae-d357aedf5b87" />
 
 New password has been set
+
+***
 
 ## Solving for Expired ESXI License 
 
@@ -41,6 +45,8 @@ New Date:
 
 <img width="823" height="52" alt="image" src="https://github.com/user-attachments/assets/88426dd3-c04e-460c-a08a-2ee92908f185" />
 
+***
+
 ## For vSphere 
 
 Removed the 192.168.3.224 server from inventory 
@@ -50,7 +56,7 @@ Added the same host again
 <img width="1112" height="580" alt="image" src="https://github.com/user-attachments/assets/e55208e3-f105-4e8c-adff-31d0b3b7eaa3" />
 
 
-
+***
 
 ## 7.1 Create a Rocky 9.1 Base VM
 
@@ -97,6 +103,8 @@ Setting Rocky Hostname:
 
 The following [script](https://raw.githubusercontent.com/gmcyber/RangeControl/main/src/scripts/base-vms/rhel-sealer.sh) can be used to sysprep the virtual machine.
 
+***
+
 ## DHCP on fw-blue1 and a static (or dynamic) route on 480-fw
 
 Create a static route on 480-fw such that 480-WAN traffic destined to the BLUE network IP space (10.0.5.0/24) is routed to the fw-blue1's eth0 interface
@@ -109,6 +117,15 @@ Setting the static route
 
 <img width="376" height="157" alt="image" src="https://github.com/user-attachments/assets/a577c091-d68b-493d-aaad-2364311e9a0a" />
 
+***
+
+# Updates:
+
+## Savannah joining the team!! 
+
+Savannah Ciak will now be a partner, as her entire system had a hardware failure. She and I will be working together from now on! 
+
+*** 
 
 ## Ansible Book Creation 
 
