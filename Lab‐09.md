@@ -88,6 +88,8 @@ Specs:
 
 <img width="638" height="213" alt="image" src="https://github.com/user-attachments/assets/4395901b-67b1-4c17-9892-592ba1bd730f" />
 
+***
+
 ## Within Base Rocky VM
 
 Setting the network connection:
@@ -133,6 +135,9 @@ Savannah Ciak will now be a partner, as her entire system had a hardware failure
 
 Using an ansible playbook, create the DHCP pool on fw-blue1
 
+**Demonstration Video** 
+* [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing) 
+
 Couple of tasks:
 * **Inventory file:** Using .yml instead of txt for the inventory file. Just a different way to store the variables for the playbook and is a bit more scalable than .txt
 
@@ -149,9 +154,10 @@ Couple of tasks:
 
 <img width="2220" height="869" alt="image" src="https://github.com/user-attachments/assets/f1692433-2695-495b-afa4-b4ece299a421" />
 
+Link to Inventory/variable file - [Here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/files/vyos/fw-blue1-vars.yml)
 
-**Demonstration Video** 
-* [video](https://drive.google.com/file/d/16QN_pd2rrV74KRyWNKC_vKtoY1qEoiMB/view?usp=sharing) 
+Link to Playbook Code - [Here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/files/vyos/vyos-blue.yml)
+
 
 ***
 
@@ -185,7 +191,23 @@ Using your version of 480-utils, create 3 rocky linked clones that land on the B
 **Demonstration Video**
 * [video](https://drive.google.com/file/d/1RNTUu_Q8oMyByCox28Hg1iCUROOlb4vO/view?usp=sharing)
 
-## Deliverable 1.  Video demonstration of the use of your Get-IPs function to display the dhcp assigned ips of rocky 1 - 3.  Walk through all documentation associated with 7.2.
+Created two files:
+* Variable File
+* Playbook File 
+
+rocky-vars.yml 
+* Much like the variable yml file for the previous deliverable
+* Is used instead of a text file.
+
+Rocky-provision.yml 
+* Holds all of the instructions for the VMs to be provisioned 
+
+
+Link to rocky-vars.yml - [here]
+
+Link to Rocky-provision.yml - [here]  
+
+### `Deliverable 1.  Video demonstration of the use of your Get-IPs function to display the dhcp assigned ips of rocky 1 - 3.  Walk through all documentation associated with 7.2.`
 
 
 
