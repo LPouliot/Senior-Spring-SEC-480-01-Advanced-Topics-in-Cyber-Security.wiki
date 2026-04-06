@@ -196,17 +196,85 @@ Created two files:
 * Variable File
 * Playbook File 
 
+*** 
+
+## Troublshooting Time
+
+<img width="1802" height="465" alt="image" src="https://github.com/user-attachments/assets/286b0a0e-ffe2-4813-8b8e-e576d091b47f" />
+
+Got an error shown above
+* Ansible is reaching them but the deployer user is being rejected
+
+I believe the error has to do with the ansible_user variable.
+* as it is currently called `deployer`
+
+I believe this is the wrong user, and have changed the below within rocky-vars.yml: 
+
+<img width="211" height="27" alt="image" src="https://github.com/user-attachments/assets/28bd9a5a-746d-4da6-931d-019265d0bf03" />
+
+Unfortunately, this task still failed, even though the users all include luser as their main user
+
+<img width="1792" height="416" alt="image" src="https://github.com/user-attachments/assets/aaa4b430-db35-4638-be58-c2a8b4221b30" />
+
+As shown below being the main user: 
+
+<img width="153" height="20" alt="image" src="https://github.com/user-attachments/assets/352dc8c5-6919-48bd-b941-6fc84b605c01" />
+
+So, it's connecting with the right user but still failing.
+
+Possibly, the issue is that password authentication is disabled on the Rocky VMs via SSH config. 
+
+Hopefully it is a simple configuratuon within all of the Rocky machines:
+
+`sudo vi /etc/ssh/sshd_config`
+
+Find and change to:
+* `PasswordAuthentication yes` 
+
+<img width="407" height="42" alt="image" src="https://github.com/user-attachments/assets/83bd107d-b411-4e80-9719-6db698d4d417" />
+
+Restart SSH:
+* `sudo systemctl restart sshd`
+
+Attempting to reboot the VMs as well.
+
+<img width="1802" height="432" alt="image" src="https://github.com/user-attachments/assets/7383909a-56e5-4705-afb4-3e2be3cd13c5" />
+
+
+Still failed :/ 
+
+Another idea: the password may be wrong.
+* Trying a different password when prompted to SSH in
+
+Success!! Kind of?
+
+<img width="1802" height="537" alt="image" src="https://github.com/user-attachments/assets/82f97656-9958-4c15-92c7-1ac37f4bec34" />
+
+<img width="1791" height="435" alt="image" src="https://github.com/user-attachments/assets/6aa7a3ed-97e1-47cd-b4b9-08890ca6ddca" />
+
+Attempting to change the code within rocky-provision.yml:
+* 
+
+
+
+*** 
+
+Continued Rocky Machines 
+
+Command within the directory ansible to start the playbook:
+* `ansible-playbook -i ./inventories/files/vyos/rocky-vars.yml rocky-provision.yml -k`
+
 rocky-vars.yml 
 * Much like the variable yml file for the previous deliverable
 * Is used instead of a text file.
 
-Rocky-provision.yml 
+rocky-provision.yml 
 * Holds all of the instructions for the VMs to be provisioned 
 
 
 Link to rocky-vars.yml - [here]
 
-Link to Rocky-provision.yml - [here]  
+Link to rocky-provision.yml - [here]  
 
 ### `Deliverable 2.`  Video demonstration showing successful ansible run for post provisioning of Rocky 1-3.  Walk through your playbook and inventory file for this part of the deliverable
 
