@@ -158,7 +158,6 @@ Link to Inventory/variable file - [Here](https://github.com/LPouliot/Senior-Spri
 
 Link to Playbook Code - [Here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/files/vyos/vyos-blue.yml)
 
-### `Deliverable 1.`  Video demonstration of the use of your Get-IPs function to display the dhcp assigned ips of rocky 1 - 3.  Walk through all documentation associated with 7.2.
 
 ***
 
@@ -191,6 +190,21 @@ Using your version of 480-utils, create 3 rocky linked clones that land on the B
 
 **Demonstration Video**
 * [video](https://drive.google.com/file/d/1RNTUu_Q8oMyByCox28Hg1iCUROOlb4vO/view?usp=sharing)
+
+<img width="212" height="98" alt="image" src="https://github.com/user-attachments/assets/2d4a262c-cea0-4518-a01a-179515c5f0fe" />
+
+### `Deliverable 1.`  Video demonstration of the use of your Get-IPs function to display the dhcp assigned ips of rocky 1 - 3.  Walk through all documentation associated with 7.2.
+
+***
+
+## Post Provisioning Rocky-1-3 with Ansible
+
+Your ansible playbook should do the following:
+* add a public key for the deployer user
+* create a sudoers drop-in file for no password elevation to root by deployer
+* change the hostname
+* change the dhcp ip address to static (10.0.5.10,11,12)
+
 
 Created two files:
 * Variable File
