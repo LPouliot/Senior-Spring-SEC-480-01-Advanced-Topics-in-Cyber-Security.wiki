@@ -252,9 +252,51 @@ Success!! Kind of?
 
 <img width="1791" height="435" alt="image" src="https://github.com/user-attachments/assets/6aa7a3ed-97e1-47cd-b4b9-08890ca6ddca" />
 
-Attempting to change the code within rocky-provision.yml:
-* 
+Trying to remove steps involving the authentication setup
+* Commented out create the .ssh directory 
+* Commented out create auth_keys file 
+* Letting the append key do the work 
 
+<img width="677" height="642" alt="image" src="https://github.com/user-attachments/assets/539a683d-b706-46df-a9e2-f87c2f538d90" />
+
+Once again- almost success!
+
+The problem seems to be that luser doesn't have passwordless sudo on the Rocky VMs, so when Ansible tries to become yes, it needs a sudo password.
+
+<img width="1568" height="375" alt="image" src="https://github.com/user-attachments/assets/fda136be-ea3f-40a9-aa06-0a4f272575dc" />
+
+<img width="1185" height="378" alt="image" src="https://github.com/user-attachments/assets/49690ec5-e239-445c-8a03-c084d4315a52" />
+
+Attempting a new method of using capital -K in the command:
+* should prompt for the sudo/become password separately from the SSH password
+* `ansible-playbook -i ./inventories/files/vyos/rocky-vars.yml rocky-provision.yml -k -K`
+
+Sooooooooooooo close!! 
+
+<img width="1796" height="450" alt="image" src="https://github.com/user-attachments/assets/fc4640e4-f61c-4464-961f-ef1c7b88a1eb" />
+
+<img width="1378" height="412" alt="image" src="https://github.com/user-attachments/assets/8fa88184-9cc8-44e3-9924-8b6b9311370c" />
+
+<img width="1793" height="471" alt="image" src="https://github.com/user-attachments/assets/66169bce-185e-4c58-8647-66d8b969a5f8" />
+
+Basically, the errors are saying:
+* The VMs have ens33 as the conn_name within rocky-vars, but the actual network interface on the VMs is named something different.
+
+Time to ssh into a machine again and see what it is
+* `ip link show`
+
+<img width="986" height="213" alt="image" src="https://github.com/user-attachments/assets/91a756c9-2f92-4019-9afe-cdd86a5f10a3" />
+
+Must've been a typo within rocky-vars.yml, but the correct ens has been added! 
+
+<img width="444" height="191" alt="image" src="https://github.com/user-attachments/assets/ab58f0db-d755-45bc-8f5f-7be43f5b7b57" />
+
+Attempting to use the original command:
+* `ansible-playbook -i ./inventories/files/vyos/rocky-vars.yml rocky-provision.yml -k`
+
+Lets gooooooo 
+
+<img width="1146" height="107" alt="image" src="https://github.com/user-attachments/assets/e9ac4bb8-4dc1-4e02-93a0-fa7e930539a4" />
 
 
 *** 
