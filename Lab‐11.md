@@ -26,6 +26,53 @@ Rocky Clones 2-3 and Ubuntu Clone 1 have been removed for space
 * Use 480 Utils to spin up a new 2019-server (Linked Clone from your 2019 Server Base) which will be a Domain Controller for the BLUE network (dc-blue1)
 * Create a new 480 Utils Function to set a static IP configuration on the new Windows VM (dc-blue1) (if you don’t have this functionality already)
 
+## Tasks
+
+Use 480-utils to create a linked clone of the Server 2019 base (480-DC01-Lily), drop it on the BLUE-LAN, and call it dc-blue1. Function should exist from a prior lab
+* Functions:
+* * CreateClone -conf $conf
+* * SetNetwork -conf $conf
+
+<img width="920" height="385" alt="image" src="https://github.com/user-attachments/assets/671b9297-74f3-43c6-8fed-f69acf25b7d0" />
+
+<img width="818" height="561" alt="image" src="https://github.com/user-attachments/assets/6aec9aa5-6693-4d7e-80e1-d17cefbf8a59" />
+
+Start dc-blue1 (Use Start-VM Function from prior lab)
+
+<img width="821" height="418" alt="image" src="https://github.com/user-attachments/assets/979365f5-edfc-4674-ba81-7b9ca1eae4eb" />
+
+Create a new function in 480-utils that can set a static ip of for windows systems using the Invoke-VMScript powercli function.  
+* This function, in addition to guest credentials, can call an operating system command like netsh 
+* Set the blue1-dc's static ip to 10.0.5.5, set the netmask, gateway and name server appropriately.
+
+Tips: 
+* Research the Invoke-VMScript function and see how it accepts the following parameters
+> -VM
+>
+> -ScriptText
+>
+> -GuestUser  (e.g. deployer)
+>
+> -GuestPassword  (e.g. deployer’s password)
+>
+> -ScriptType
+
+* Create a 480-Utils function called something like “set-windows-ip” that accepts the needed Invoke-VMSript parameter values from the 480Drive.ps1 script
+
+* Do not store guest password in script.  Here are some tips for securely handling password in you 480Driver.ps1
+> variable using Read-Host and -AsSecureString
+> 
+> Then convert to a new variable (password object) using System.Net.NetworkCredential…
+
+* netsh interface ip set address … and
+
+* netsh interface ip set dns servers … are helpful commands
+* * NOTE: you will need the interface name of the adapter on dc-blue1 - likely “Ethernet0”
+
+
+
+
+
 
 
 
