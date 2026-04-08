@@ -54,6 +54,8 @@ Create a new function in 480-utils that can set a static ip of for windows syste
 
 ### Tips: 
 
+Research the Invoke-VMScript function and see how it accepts the following parameters
+
 Links: 
 * [Invoke-VMScript Overview](https://powercli-core.readthedocs.io/en/latest/cmd_invoke.html#invoke-vmscript)
 
@@ -85,7 +87,12 @@ Research:
 
 * Notes for netsh commands - [here](Specifies the type of the script. The valid values are PowerShell, Bat, and Bash. If the virtual machine OS is Windows, the default value is PowerShell. If the virtual machine OS is Linux, the default value is Bash.)
 
-
+Steps:
+* Select the VM
+* Grab Guest username and password
+* Password protect
+* Set static ip and netmask, gateway, and name server
+* Use the Invoke-VMScript function with the parameters above
 
 
 
