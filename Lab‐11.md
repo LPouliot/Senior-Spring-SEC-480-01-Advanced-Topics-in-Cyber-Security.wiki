@@ -20,7 +20,7 @@ Rocky Clones 2-3 and Ubuntu Clone 1 have been removed for space
 
 ***
 
-## 9.1 Server Linked Clone & Static IP
+# 9.1 Server Linked Clone & Static IP
 
 ### Goals
 * Use 480 Utils to spin up a new 2019-server (Linked Clone from your 2019 Server Base) which will be a Domain Controller for the BLUE network (dc-blue1)
@@ -40,6 +40,13 @@ Use 480-utils to create a linked clone of the Server 2019 base (480-DC01-Lily), 
 Start dc-blue1 (Use Start-VM Function from prior lab)
 
 <img width="821" height="418" alt="image" src="https://github.com/user-attachments/assets/979365f5-edfc-4674-ba81-7b9ca1eae4eb" />
+
+<img width="238" height="125" alt="image" src="https://github.com/user-attachments/assets/7c57e075-b6be-4b52-a3cb-93a7e24761c5" />
+
+<img width="672" height="38" alt="image" src="https://github.com/user-attachments/assets/01fe880c-5e00-4efa-9cf2-cfc4f9563346" />
+
+
+## New 480-Util Function 
 
 Create a new function in 480-utils that can set a static ip of for windows systems using the Invoke-VMScript powercli function.  
 * This function, in addition to guest credentials, can call an operating system command like netsh 
