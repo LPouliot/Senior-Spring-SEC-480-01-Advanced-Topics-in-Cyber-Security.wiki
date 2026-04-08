@@ -45,7 +45,7 @@ Create a new function in 480-utils that can set a static ip of for windows syste
 * This function, in addition to guest credentials, can call an operating system command like netsh 
 * Set the blue1-dc's static ip to 10.0.5.5, set the netmask, gateway and name server appropriately.
 
-Tips: 
+### Tips: 
 * Research the Invoke-VMScript function and see how it accepts the following parameters
 > -VM
 >
