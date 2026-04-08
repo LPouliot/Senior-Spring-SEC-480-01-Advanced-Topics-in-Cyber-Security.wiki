@@ -84,14 +84,14 @@ In this first of three parts of the course, we will investigate how a systems ad
 
 [Lecture-11](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9011)
 
-[Milestone 8 - Putting the Sec in DevSecOps](
+[Milestone 8 - Putting the Sec in DevSecOps](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9010)
 
 ***
 ## Week 12: 
 
 [Lecture-11](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9011)
 
-[Milestone 8 - Putting the Sec in DevSecOps](
+[Milestone 8 - Putting the Sec in DevSecOps](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9010)
 
 ***
 ## Week 13: 
