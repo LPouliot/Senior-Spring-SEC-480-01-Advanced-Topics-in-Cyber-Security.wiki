@@ -83,6 +83,11 @@ Research:
 * netsh interface ip set dns servers … are helpful commands
 * * NOTE: you will need the interface name of the adapter on dc-blue1 - likely “Ethernet0”
 
+* Notes for netsh commands - [here](Specifies the type of the script. The valid values are PowerShell, Bat, and Bash. If the virtual machine OS is Windows, the default value is PowerShell. If the virtual machine OS is Linux, the default value is Bash.)
+
+
+
+
 
 ### Resources
 
