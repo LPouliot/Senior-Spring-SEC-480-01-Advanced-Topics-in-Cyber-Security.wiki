@@ -328,9 +328,8 @@ rocky-provision.yml
 * Holds all of the instructions for the VMs to be provisioned 
 
 
-Link to rocky-vars.yml - [here]
-
-Link to rocky-provision.yml - [here]  
+Link to rocky-vars.yml - [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/files/vyos/rocky-vars.yml)
+Link to rocky-provision.yml - [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/rocky-provision.yml)  
 
 ### `Deliverable 2.`  Video demonstration showing successful ansible run for post provisioning of Rocky 1-3.  Walk through your playbook and inventory file for this part of the deliverable
 
@@ -341,7 +340,9 @@ Link to rocky-provision.yml - [here]
 Repeat the 7.3 requirements with ubuntu.
 * Hint, I've found that templating the netplan configuration works well!
 
+Savannah Ciak was tasked with completing the Ubuntu Inventory and Playbook:
 
+The Link to her notes can be found - [here](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/files/vyos/rocky-vars.yml)
 
 ### `Deliverable 3.`  Video demonstration showing successful ansible run for post provisioning of Ubuntu 1-2.  Walk through your playbook and inventory file for this part of the deliverable.  Use static IP addresses of 10.0.5.30 and 10.0.5.31 for Ubuntu 1 and 2 respectively.
 
