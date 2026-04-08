@@ -53,16 +53,23 @@ Create a new function in 480-utils that can set a static ip of for windows syste
 * Set the blue1-dc's static ip to 10.0.5.5, set the netmask, gateway and name server appropriately.
 
 ### Tips: 
-* Research the Invoke-VMScript function and see how it accepts the following parameters
-> -VM
+
+Links: 
+* [Invoke-VMScript Overview](https://powercli-core.readthedocs.io/en/latest/cmd_invoke.html#invoke-vmscript)
+
+Research:
+* The virtual machines must be powered on and have VMware Tools installed. 
+* Network connectivity to the ESX system hosting the virtual machine on port 902 must be present.
+
+> -VM -  Specifies the virtual machines on whose guest operating systems you want to run the script.
 >
-> -ScriptText
+> -ScriptText - Provides the text of the script you want to run. You can also pass to this parameter a string variable containing the path to the script.
 >
-> -GuestUser  (e.g. deployer)
+> -GuestUser  (e.g. deployer) - Specifies the user name you want to use for authenticating with the virtual machine guest OS.
 >
-> -GuestPassword  (e.g. deployer’s password)
+> -GuestPassword  (e.g. deployer’s password) - Specifies the password you want to use for authenticating with the virtual machine guest OS.
 >
-> -ScriptType
+> -ScriptType - Specifies the type of the script. The valid values are PowerShell, Bat, and Bash. If the virtual machine OS is Windows, the default value is PowerShell. If the virtual machine OS is Linux, the default value is Bash.
 
 * Create a 480-Utils function called something like “set-windows-ip” that accepts the needed Invoke-VMSript parameter values from the 480Drive.ps1 script
 
