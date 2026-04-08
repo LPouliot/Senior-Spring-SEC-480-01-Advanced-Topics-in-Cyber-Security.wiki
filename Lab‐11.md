@@ -77,7 +77,14 @@ Create a new function in 480-utils that can set a static ip of for windows syste
 * * NOTE: you will need the interface name of the adapter on dc-blue1 - likely “Ethernet0”
 
 
+### Resources
 
+9.1 [Overview Video](https://drive.google.com/file/d/1djFMPoanQzeIjjKphrKkyYTW6ZAzOGH9/view?usp=sharing)
+
+9.1 [Proof Demonstration](https://drive.google.com/file/d/1FV3wwdU4aVK4qj2u1A9hynCl6WeDsF1Y/view?usp=sharing)
+
+
+### `Deliverable 1.`  In your video recording, run your set ip function and then ssh into the new ip, do an ipconfig /all.
 
 
 
