@@ -74,27 +74,29 @@ In this first of three parts of the course, we will investigate how a systems ad
 ***
 ## Week 10: 
 
-[Ansible Decode](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009.1)
-
 [Milestone 7 - Deploying and Post Provisioning of BlueX Linux Servers](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009)
+
+[Milestone 7.2 - Ansible Decode](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9009.1)
 
 
 ***
 ## Week 11: 
 
-[Lecture-11](
+[Lecture-11](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9011)
 
-[Milestone 8]
+[Milestone 8 - Putting the Sec in DevSecOps](
 
 ***
 ## Week 12: 
 
+[Lecture-11](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lecture%E2%80%9011)
 
+[Milestone 8 - Putting the Sec in DevSecOps](
 
 ***
 ## Week 13: 
 
-
+[Milestone 9 - Blue.local](
 
 ***
 ## Week 14: 
