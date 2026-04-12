@@ -94,8 +94,8 @@ Steps:
 * Set:
 * * static ip (10.0.5.5) 
 * * netmask (255.255.255.0)
-* * gateway (
-* * name server
+* * gateway (10.0.5.2)
+* * name server (10.0.5.2)
 * Use the Invoke-VMScript function with the parameters above
 
 
