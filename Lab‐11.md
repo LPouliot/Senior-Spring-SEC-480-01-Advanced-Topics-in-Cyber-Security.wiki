@@ -91,7 +91,11 @@ Steps:
 * Select the VM
 * Grab Guest username and password
 * Password protect
-* Set static ip and netmask, gateway, and name server
+* Set:
+* * static ip (10.0.5.5) 
+* * netmask (255.255.255.0)
+* * gateway (
+* * name server
 * Use the Invoke-VMScript function with the parameters above
 
 
