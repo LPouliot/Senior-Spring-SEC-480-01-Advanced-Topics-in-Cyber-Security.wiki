@@ -208,10 +208,25 @@ The suggested rundown of potential tasks for the playbook:
 * Or can use “win_psmodule:” with ActiveDirectoryDCS ps module and win_dsc: in ansible
 
 
+## Resources:
+[9.2 Overview Video](https://drive.google.com/file/d/1KKT6fJyuR3dEIVty6bsmylJY1UTOqxTb/view?usp=sharing)
+
+[9.2 Proof Demonstration](https://drive.google.com/file/d/19uv85_uH8rru1yxwc88yslBtmhGJtqno/view?usp=sharing)
 
 
+### `Deliverable 2.`  In your video recording, show the successful execution of your playbook, login as a domain administrator via SSH and issue the following commands.
 
+```
+hostname
 
+whoami
+
+Get-ADGroupMember -Identity "Domain Admins"
+
+Get-ADOrganizationalUnit -LDAPFilter '(name=*)' -SearchBase 'OU=BLUE1,DC=BLUE1,DC=LOCAL' | Format-Table Name
+```
+
+### `Deliverable 3.`  In your video recording, walk your instructor through your 480Utils modifications as well as your ansible playbook, inventory files, and any jinja templates used for deliverable 2.
 
 
 
