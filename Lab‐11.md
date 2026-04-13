@@ -177,19 +177,35 @@ Helpful to create a windows.yml inventory file and a “servers” children grou
 The suggested rundown of potential tasks for the playbook:
 * Set the Local Administrator's Password
 * * Do not code the password in the playbook or inventory - request during execution using “var_prompt” with “private:yes” at start of playbook
+
 * Set the hostname
-* See win_hostname:
-* The system will need to reboot after hostname change - so can create a task using “win_reboot:”
-* Create a new forest using an existing ansible module and store a register  variable indicating the domain was installed
-* win_domain: 
-* Use something like “register: domain_install” to register the variable “domain_install” with results of the task
+* * See win_hostname:
+* * The system will need to reboot after hostname change - so can create a task using “win_reboot:”
+
+* Create a new forest using an existing ansible module **and store a register  variable indicating the domain was installed**
+* * win_domain: 
+* * Use something like “register: domain_install” to register the variable “domain_install” with results of the task
 
 * Another reboot is required after forest creation
-* Create a new task for the reboot
-* Can specify the register variable as a condition (e.g. when:domain_install.reboot_required) to work with the win_reboot: module
-* you may have to create a pause for while dns services start up.
-* Using the test_command parameter with win_reboot: such as         test_command: 'exit (Get-Service -Name DNS).Status -ne "Running"'
+* * Create a new task for the reboot
+* * Can specify the register variable as a condition (e.g. when:domain_install.reboot_required) to work with the win_reboot: module
+* * you may have to create a **pause** for while dns services start up.
+* * * Using the test_command parameter with win_reboot: such as         test_command: 'exit (Get-Service -Name DNS).Status -ne "Running"'
 
+* Add a DNS Server Forwarder
+* * win_shell:
+* * * To call Add-DnsServerForwarder
+
+* Create an OU structure (there are many ways to do this) similar to this:
+
+* blue1
+* * Accounts
+* * * Groups
+* Computers
+* * * Servers
+* * * Workstations
+* Can create a ps1 script and call it with ansible
+* Or can use “win_psmodule:” with ActiveDirectoryDCS ps module and win_dsc: in ansible
 
 
 
