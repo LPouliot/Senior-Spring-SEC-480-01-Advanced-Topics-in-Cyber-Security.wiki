@@ -98,19 +98,97 @@ Steps:
 * * name server (10.0.5.2)
 * Use the Invoke-VMScript function with the parameters above
 
-
-
 ### Resources
 
 9.1 [Overview Video](https://drive.google.com/file/d/1djFMPoanQzeIjjKphrKkyYTW6ZAzOGH9/view?usp=sharing)
 
 9.1 [Proof Demonstration](https://drive.google.com/file/d/1FV3wwdU4aVK4qj2u1A9hynCl6WeDsF1Y/view?usp=sharing)
 
+## Troubleshooting 
+
+With our environment, the default network adapter inside the cloned Windows Server VM did not initialize correctly, so Windows didn’t detect any usable network interface. 
+
+
+To fix this, we had to add a second network adapter in vSphere. However, adding a second adapter introduces another issue.
+* Windows will often prefer the DHCP address from the first adapter instead of the static IP you configure on the second one. 
+
+To work around this, we set a “fake” static IP on the adapter we intended to use, then disabled or removed the original DHCP adapter. This entire problem would be avoidable if the base VM had VMware Tools installed properly and the network adapter had been recognized on first boot.
+
 
 ### `Deliverable 1.`  In your video recording, run your set ip function and then ssh into the new ip, do an ipconfig /all.
 
 
+New function within 480-utils.psm1:
 
+```
+function Set-WindowsIP {
+    Write-Host "Select the VM to set a static IP on" -ForegroundColor Cyan
+    $vm = Select-VM
+
+    if (-not $vm) {
+        Write-Host "No VM selected." -ForegroundColor Red
+        return
+    }
+
+    $user = Read-Host "Enter the Windows username"
+    $pass = Read-Host "Enter the password for $user" -AsSecureString
+
+    # convert secure password
+    $plain = [System.Net.NetworkCredential]::new("", $pass).Password
+
+    # hard-coded for blue1 dc
+    $cmd = @"
+netsh interface ip set address "Ethernet0" static 10.0.5.5 255.255.255.0 10.0.5.2 1
+netsh interface ip set dnsservers "Ethernet0" static 10.0.5.2
+ipconfig /all
+"@
+
+    Write-Host "Applying static IP settings..." -ForegroundColor Yellow
+
+    $result = Invoke-VMScript -VM $vm `
+        -ScriptText $cmd `
+        -GuestUser $user `
+        -GuestPassword $plain `
+        -ScriptType bat
+
+    Write-Host $result.ScriptOutput
+    Write-Host "Static IP set successfully." -ForegroundColor Green
+}
+
+```
+
+## ADDS Deployment over Ansible
+
+Goals:
+* Create an Ansible Playbook to do the following on dc-blue1 to do the following
+* Set the local admin password
+* Set the hostname (followed by reboot)
+* Create a New Forest/Domain called something like BLUE.local (reboot)
+* Create OU structure in AD
+
+
+Tasks:
+
+There are multiple ways to complete this deliverable. Researching and using current/updated ansible docs and guides will help
+
+Helpful to create a windows.yml inventory file and a “servers” children group
+* Add needed variables
+
+The suggested rundown of potential tasks for the playbook:
+* Set the Local Administrator's Password
+* * Do not code the password in the playbook or inventory - request during execution using “var_prompt” with “private:yes” at start of playbook
+* Set the hostname
+* See win_hostname:
+* The system will need to reboot after hostname change - so can create a task using “win_reboot:”
+* Create a new forest using an existing ansible module and store a register  variable indicating the domain was installed
+* win_domain: 
+* Use something like “register: domain_install” to register the variable “domain_install” with results of the task
+
+* Another reboot is required after forest creation
+* Create a new task for the reboot
+* Can specify the register variable as a condition (e.g. when:domain_install.reboot_required) to work with the win_reboot: module
+* you may have to create a pause for while dns services start up.
+* Using the test_command parameter with win_reboot: such as         test_command: 'exit (Get-Service -Name DNS).Status -ne "Running"'
 
 
 
