@@ -179,39 +179,107 @@ There are multiple ways to complete this deliverable. Researching and using curr
 Helpful to create a windows.yml inventory file and a “servers” children group
 * Add needed variables
 
-The suggested rundown of potential tasks for the playbook:
-* Set the Local Administrator's Password
-* * Do not code the password in the playbook or inventory - request during execution using “var_prompt” with “private:yes” at start of playbook
+### The suggested rundown of potential tasks for the playbook:
 
-* Set the hostname
-* * See win_hostname:
-* * The system will need to reboot after hostname change - so can create a task using “win_reboot:”
+Set the Local Administrator's Password
+* Do not code the password in the playbook or inventory - request during execution using “var_prompt” with “private:yes” at start of playbook
 
-* Create a new forest using an existing ansible module **and store a register  variable indicating the domain was installed**
-* * win_domain: 
-* * Use something like “register: domain_install” to register the variable “domain_install” with results of the task
+Set the hostname
+* See win_hostname:
+* The system will need to reboot after hostname change - so can create a task using “win_reboot:”
 
-* Another reboot is required after forest creation
-* * Create a new task for the reboot
-* * Can specify the register variable as a condition (e.g. when:domain_install.reboot_required) to work with the win_reboot: module
-* * you may have to create a **pause** for while dns services start up.
-* * * Using the test_command parameter with win_reboot: such as         test_command: 'exit (Get-Service -Name DNS).Status -ne "Running"'
+Create a new forest using an existing ansible module **and store a register  variable indicating the domain was installed**
+* win_domain: 
+* Use something like “register: domain_install” to register the variable “domain_install” with results of the task
 
-* Add a DNS Server Forwarder
-* * win_shell:
-* * * To call Add-DnsServerForwarder
+Another reboot is required after forest creation
+* Create a new task for the reboot
+* Can specify the register variable as a condition (e.g. when:domain_install.reboot_required) to work with the win_reboot: module
+* you may have to create a **pause** for while dns services start up.
+* Using the test_command parameter with win_reboot: such as         test_command: 'exit (Get-Service -Name DNS).Status -ne "Running"'
 
-* Create an OU structure (there are many ways to do this) similar to this:
+Add a DNS Server Forwarder
+* win_shell:
+* * To call Add-DnsServerForwarder
 
-* blue1
+Create an OU structure (there are many ways to do this) similar to this:
+
+blue1
 * * Accounts
 * * * Groups
-* Computers
+
+Computers
 * * * Servers
 * * * Workstations
-* Can create a ps1 script and call it with ansible
-* Or can use “win_psmodule:” with ActiveDirectoryDCS ps module and win_dsc: in ansible
 
+Can create a ps1 script and call it with ansible
+
+Or can use “win_psmodule:” with ActiveDirectoryDCS ps module and win_dsc: in ansible
+
+### Ansible Files:
+
+The following four Ansible files were created to complete the following tasks: 
+
+
+`windows.yml` - Ansible Inventory 
+* The Ansible inventory file listing the Windows host. This tells Ansible where the DC is and is used by dc-setup.yml to target the host.
+
+
+`servers.yml` - Group Variables 
+* A variable file for all hosts in the servers group. dc-setup.yml reads these values when renaming the host and creating the domain.
+
+
+`dc-setup.yml` - The Playbook 
+* The main Ansible playbook that automates the entire domain controller setup. It uses variables from servers.yml, targets the host defined in windows.yml, and copies and executes the OU script ou.ps1.j2
+
+
+`ou.ps1.j2` - OU Script 
+* A PowerShell script template that creates the BLUE1 OU structure. Copied to the Windows Server by dc-setup.yml and is executed after AD DS is fully initialized.
+* The OU script creates the folder‑like structure inside Active Directory where all BLUE1 users, computers, and groups will eventually live. It’s kept as its own script because PowerShell handles nested OU creation more reliably than Ansible.
+
+### WinRM Setup
+
+When attempting to establish a connection with the Windows DC1 blue server, this kept failing. We have come to the conclusion that the Windows server needed to have [WinRM](https://oneuptime.com/blog/post/2026-02-21-how-to-use-ansible-to-manage-windows-hosts-with-https-winrm/view) setup for Ansible to communicate properly.
+
+Within the Windows Server:
+```
+Set-Item WSMan:\localhost\Service\Auth\Basic -Value $true
+Set-Item WSMan:\localhost\Service\AllowUnencrypted -Value $true
+netsh advfirewall firewall add rule name="WinRM HTTP" dir=in action=allow protocol=TCP localport=5985
+Restart-Service WinRM
+```
+
+To test the connection to Ansible:
+```
+ansible -i inventories/windows.yml servers -m ansible.windows.win_ping
+```
+
+### SSH Setup
+
+As the lab requires an SSH login, it must be set up within the Windows Server
+
+Run the following:
+
+```
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+Start-Service sshd
+Set-Service -Name sshd -StartupType Automatic
+
+New-NetFirewallRule -Name sshd -DisplayName "OpenSSH Server" -Enabled True -Direction Inbound -Protocol TCP -Action Allow -LocalPort 22
+```
+
+Update the SSHD Config:
+
+```
+notepad "C:\ProgramData\ssh\sshd_config"
+
+# Uncomment the lines: 
+# PasswordAuthentication yes
+# PubkeyAuthentication yes
+
+Restart-Service sshd
+```
 
 ## Resources:
 [9.2 Overview Video](https://drive.google.com/file/d/1KKT6fJyuR3dEIVty6bsmylJY1UTOqxTb/view?usp=sharing)
@@ -221,6 +289,17 @@ The suggested rundown of potential tasks for the playbook:
 
 ### `Deliverable 2.`  In your video recording, show the successful execution of your playbook, login as a domain administrator via SSH and issue the following commands.
 
+Run the Ansible Playbook:
+```
+ansible-playbook -i inventories/windows.yml dc-setup.yml --ask-pass
+```
+
+SSH into the Windows Server:
+```
+ssh 'BLUE\Administrator'@10.0.5.5
+```
+
+The following lab required commands: 
 ```
 hostname
 
