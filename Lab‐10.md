@@ -46,7 +46,19 @@ Use your 480-Utils Script to deploy the Linux Server of your choice.
 * 
 
 
+*** 
 
+## Part Three: Hacker Playbook
+
+In the last section of the lab, which was directly given to Savannah and me, we will have to pretend to be a hacker who is trying to do something to our systems. Wazuh should then detect these attempted changes and alert the user. All of the attempts must be created and launched by a playbook.
+
+The following links are options for the playbook:
+* [Detecting an SQL injection attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-web-attack-sql-injection.html)
+* [Nmap security auditing with Wazuh](https://wazuh.com/blog/nmap-and-chatgpt-security-auditing/)
+* [Responding to network attacks with Suricata and Wazuh XDR](https://wazuh.com/blog/responding-to-network-attacks-with-suricata-and-wazuh-xdr/)
+* [Configuration of rules and decoders](https://documentation.wazuh.com/current/user-manual/ruleset/index.html)
+* [Security configuration assessment and other modules](https://documentation.wazuh.com/current/user-manual/capabilities/)
+* [Detecting a brute force attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html)
 
 
 
