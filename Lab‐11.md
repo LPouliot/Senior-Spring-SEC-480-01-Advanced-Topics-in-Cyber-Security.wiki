@@ -179,20 +179,20 @@ There are multiple ways to complete this deliverable. Researching and using curr
 Helpful to create a windows.yml inventory file and a “servers” children group
 * Add needed variables
 
-### The suggested rundown of potential tasks for the playbook:
+### `The suggested rundown of potential tasks for the playbook:`
 
-Set the Local Administrator's Password
+Set the Local Administrator's Password:
 * Do not code the password in the playbook or inventory - request during execution using “var_prompt” with “private:yes” at start of playbook
 
-Set the hostname
+Set the hostname:
 * See win_hostname:
 * The system will need to reboot after hostname change - so can create a task using “win_reboot:”
 
-Create a new forest using an existing ansible module **and store a register  variable indicating the domain was installed**
+Create a new forest using an existing ansible module **and store a register  variable indicating the domain was installed:**
 * win_domain: 
 * Use something like “register: domain_install” to register the variable “domain_install” with results of the task
 
-Another reboot is required after forest creation
+Another reboot is required after forest creation:
 * Create a new task for the reboot
 * Can specify the register variable as a condition (e.g. when:domain_install.reboot_required) to work with the win_reboot: module
 * you may have to create a **pause** for while dns services start up.
@@ -200,17 +200,20 @@ Another reboot is required after forest creation
 
 Add a DNS Server Forwarder
 * win_shell:
-* * To call Add-DnsServerForwarder
+>
+> To call Add-DnsServerForwarder
 
 Create an OU structure (there are many ways to do this) similar to this:
 
 blue1
 * * Accounts
-* * * Groups
+> 
+> Groups
 
 Computers
-* * * Servers
-* * * Workstations
+> Servers
+> 
+> Workstations
 
 Can create a ps1 script and call it with ansible
 
