@@ -95,6 +95,9 @@ Wazuh agent modules:
 * * Monitors cloud providers like Amazon Web Services, Microsoft Azure, Google GCP, communicating with their APIs.
 * * Detects changes to cloud infrastructure and collects cloud services log data, AWS, CloudTrail, GCP Pub/Sub, and Azure Active Directory. 
 
+Link to Testing Decoders and rules for Wazuh Agent:
+* [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html)
+
 The link below contains a public GitHub for the Wazuh Agent's rules:
 * [Rules references](https://github.com/wazuh/wazuh-ruleset/blob/master/rules_reference.md)
 * [List of Rules](https://github.com/wazuh/wazuh-ruleset/tree/master/rules)
