@@ -54,6 +54,7 @@ Create a playbook that triggers an alert rule on your SIEM environment. Try to d
 
 The agent used by Wazuh, or known as Wazuh Agent:
 * [Wazuh Agent Intel](https://documentation.wazuh.com/current/getting-started/components/wazuh-agent.html)
+* [Wazuh Agent Rules](https://documentation.wazuh.com/current/user-manual/ruleset/rules/index.html)
 
 Agent Architecture:
 * The Wazuh agent has a modular architecture. Each module is in charge of its own tasks, including monitoring the file system, reading log files, collecting inventory data, scanning the system configuration, and looking for malware.
