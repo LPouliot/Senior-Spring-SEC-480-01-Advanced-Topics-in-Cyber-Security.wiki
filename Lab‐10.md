@@ -43,7 +43,8 @@ Demonstrate that events are flowing from the agent system to the SIEM
 ## Getting Started
 
 Use your 480-Utils Script to deploy the Linux Server of your choice.
-* 
+* [Rules references](https://github.com/wazuh/wazuh-ruleset/blob/master/rules_reference.md)
+* [List of Rules](https://github.com/wazuh/wazuh-ruleset/tree/master/rules)
 
 
 *** 
