@@ -27,7 +27,7 @@ Demonstrate that events are flowing from the agent system to the SIEM
 
 ### `Deliverable 2.`  Demonstrate the successful ansible run and functional proof of SIEM Agent deployment similar to [Demonstration 8.2](https://drive.google.com/file/d/14O7xKmM2QjcxBR-sdRenkCnCEn0rBUHC/view?usp=sharing). Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.  Demonstrate that events are flowing from your agent system to your SIEM.
 
-### `Deliverable 3.` Write a playbook pretending to be a hacker and show the SIEM took operating as it should 
+### `Deliverable 3.` Create an Ansible Playbook to further demonstrate your SIEM capabilities.
 
 
 ***
@@ -42,9 +42,6 @@ Demonstrate that events are flowing from the agent system to the SIEM
 
 ## Getting Started
 
-Use your 480-Utils Script to deploy the Linux Server of your choice.
-* [Rules references](https://github.com/wazuh/wazuh-ruleset/blob/master/rules_reference.md)
-* [List of Rules](https://github.com/wazuh/wazuh-ruleset/tree/master/rules)
 
 
 *** 
@@ -56,7 +53,8 @@ Create an Ansible Playbook to further demonstrate your SIEM capabilities.
 Create a playbook that triggers an alert rule on your SIEM environment. Try to demonstrate alert capabilities that simulate potentially malicious threat actor activity beyond simple alerts like failed login.  For example, running malicious scripts, disabling Defender, accessing /etc/shadow passwords, trying to dump LSASS, etc. Anything beyond ‘info level’ alerts.
 
 The link below contains a public GitHub for the Wazuh Agent's rules:
-* 
+* [Rules references](https://github.com/wazuh/wazuh-ruleset/blob/master/rules_reference.md)
+* [List of Rules](https://github.com/wazuh/wazuh-ruleset/tree/master/rules)
 
 The following links are POSSIBLE options for the playbook:
 * [Detecting an SQL injection attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-web-attack-sql-injection.html)
