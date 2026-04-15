@@ -48,11 +48,16 @@ Use your 480-Utils Script to deploy the Linux Server of your choice.
 
 *** 
 
-## Part Three: Hacker Playbook
+## Top Secret Deliverable 3:
 
-In the last section of the lab, which was directly given to Savannah and me, we will have to pretend to be a hacker who is trying to do something to our systems. Wazuh should then detect these attempted changes and alert the user. All of the attempts must be created and launched by a playbook.
+Create an Ansible Playbook to further demonstrate your SIEM capabilities.
 
-The following links are options for the playbook:
+Create a playbook that triggers an alert rule on your SIEM environment. Try to demonstrate alert capabilities that simulate potentially malicious threat actor activity beyond simple alerts like failed login.  For example, running malicious scripts, disabling Defender, accessing /etc/shadow passwords, trying to dump LSASS, etc. Anything beyond ‘info level’ alerts.
+
+The link below contains a public GitHub for the Wazuh Agent's rules:
+* 
+
+The following links are POSSIBLE options for the playbook:
 * [Detecting an SQL injection attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-web-attack-sql-injection.html)
 * [Nmap security auditing with Wazuh](https://wazuh.com/blog/nmap-and-chatgpt-security-auditing/)
 * [Responding to network attacks with Suricata and Wazuh XDR](https://wazuh.com/blog/responding-to-network-attacks-with-suricata-and-wazuh-xdr/)
