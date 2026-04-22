@@ -327,6 +327,7 @@ authLogPath: "/var/log/secure"
 syslogPath: "/var/log/messages"
 ```
 
+## Resources
 
 The link below contains a public GitHub for the Wazuh Agent's rules:
 * [Rules references](https://github.com/wazuh/wazuh-ruleset/blob/master/rules_reference.md)
