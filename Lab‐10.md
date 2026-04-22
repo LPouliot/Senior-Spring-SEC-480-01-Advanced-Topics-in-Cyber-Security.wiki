@@ -188,12 +188,13 @@ ansible-playbook -i inventories/milestone_8_wazuh.ini install-wazuh-agent.yml --
 Demonstrate the successful ansible run and functional proof of SIEM Agent deployment similar to [Demonstration 8.2](https://drive.google.com/file/d/14O7xKmM2QjcxBR-sdRenkCnCEn0rBUHC/view?usp=sharing). Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.  Demonstrate that events are flowing from your agent system to your SIEM.
 
 *** 
-
-## Top Secret Deliverable 3:
+# Top Secret Deliverable 3:
 
 Create an Ansible Playbook to further demonstrate your SIEM capabilities.
 
 Create a playbook that triggers an alert rule on your SIEM environment. Try to demonstrate alert capabilities that simulate potentially malicious threat actor activity beyond simple alerts like failed login.  For example, running malicious scripts, disabling Defender, accessing /etc/shadow passwords, trying to dump LSASS, etc. Anything beyond ‘info level’ alerts.
+
+## Research Time!
 
 The agent used by Wazuh, or known as Wazuh Agent:
 * [Wazuh Agent Intel](https://documentation.wazuh.com/current/getting-started/components/wazuh-agent.html)
@@ -262,11 +263,76 @@ Wazuh agent modules:
 Link to Testing Decoders and rules for Wazuh Agent:
 * [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html)
 
+## The Playbook
+
+The playbook, [wazuh-alert.yml](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/tree/main/ansible/inventories) will simulate attacks toward our Wazuh agent, which is a Rocky Machine. 
+
+Using the information above, along with many resources, I have configured a playbook that will simulate the following:
+
+* File Integrity Monitoring
+> An attacker dropping a file into a sensitive path 
+
+* Shadow Access
+> An attacker trying to gain credentials and password dumping
+
+* Suspicious Commands 
+> Reconnaissance (scouting) command like a threat actor 
+
+* Malicious Scripts
+> An attacker running a shell-based payload
+
+* Failed Authentication
+> Account creation by an attacker for future persistence
+
+* Log Tampering
+> An attacker attempting to clear logs 
+
+* NMAP Port Scanning
+> Internet reconnaissance (scouting) and later movement via NMAP
+
+The last section is about clean up, ensuring that the test directory is removed afterward. 
+
+## The Variable File
+
+As I want to be consistent and ensure there are as few typos as possible, the [wazuh-agent-vars.yml](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/tree/main/ansible/inventories) file will contain all of the variables used for the playbook. 
+
+```
+# Varibles for the Wazuh SIEM Alert Simulation 
+
+# Creating a new user for the persistence simulation
+testUser: "Faker_luser"
+
+# Directory for simulation artifacts
+testDirectory: "/tmp/wazuh_sim"
+
+# Malicious script pathing 
+malScriptPath: "/tmp/wazuh_sim/mal_sim.sh"
+
+# Ports for nmap scaning simulation
+nmapPorts: "22,80,443,3306,5432"
+
+# The target for Nmap (the loopback address)
+nmapTarget: "127.0.0.1"
+
+# Fake syslog entry to display log tampering simulation
+fakeLogEntry: "Apr-22 localhost sudo: hehe Get Attacked"
+
+# Targeted paths by FIM simulation
+fimTestFile: "/etc/wazuh_fim_test.conf"
+
+# Authentication log path for tamper simulation
+authLogPath: "/var/log/secure"
+
+# Syslog pathing for injection simulation
+syslogPath: "/var/log/messages"
+```
+
+
 The link below contains a public GitHub for the Wazuh Agent's rules:
 * [Rules references](https://github.com/wazuh/wazuh-ruleset/blob/master/rules_reference.md)
 * [List of Rules](https://github.com/wazuh/wazuh-ruleset/tree/master/rules)
 
-The following links are POSSIBLE options for the playbook:
+The following links are options for the playbook:
 * [Detecting an SQL injection attack](https://documentation.wazuh.com/current/proof-of-concept-guide/detect-web-attack-sql-injection.html)
 * [Nmap security auditing with Wazuh](https://wazuh.com/blog/nmap-and-chatgpt-security-auditing/)
 * [Responding to network attacks with Suricata and Wazuh XDR](https://wazuh.com/blog/responding-to-network-attacks-with-suricata-and-wazuh-xdr/)
