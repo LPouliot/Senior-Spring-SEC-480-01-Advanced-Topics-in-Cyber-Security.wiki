@@ -1,8 +1,6 @@
 # 480 Milestone 8 - Putting the Sec in DevSecOps
 
-This week, we tackle the full automation of a SIEM environment in your BLUE network. This is due in 2 weeks.
-
-In the demonstrations shown below, the instructor is using Splunk Enterprise as the Server and Splunk Forwarder + TA for Linux and Unix as the agent. You may pick any SIEM that you can get your hands on and want to try, if it is open source or free-trial.
+This week, we tackle the full automation of a SIEM environment in your BLUE network.
 
 ***
 
@@ -11,7 +9,9 @@ In the demonstrations shown below, the instructor is using Splunk Enterprise as 
 Use your 480-Utils Script to deploy the Linux Server of your choice. May need to do some post-deployment configuration (ubuntu or rocky playbook) to prep the system for ansible. Or can be included in one playbook.
 
 Use Ansible to install the SIEM of your choice on the BLUE1-LAN, examples might include:  Splunk, Graylog, Wazuh, an Elastic Stack, Velociraptor, FleetDM.
+
 Note, if you are running low on resources, delete some of the rocky or linux systems created during the previous provisioning milestone.
+
 Your ansible script should install the software
 
 Use Ansible to install a SIEM agent of your choice on a BLUE-LAN based system (not the SIEM).  Your goal is to install the server and agent and get the events flowing without manual intervention.
@@ -20,7 +20,57 @@ Demonstrate that events are flowing from the agent system to the SIEM
 
 ***
 
-## Deliverables
+# Starting Points
+
+Savannah Ciak and I have decided to deploy the SIEM environment within the BLUE network. We have decided to automate `Wazuh` for this lab, as it was manually configured by us before in SEC-350. 
+
+While the original lab instructions ask that we use the 480-Utils module to clone a base VM for the SIEM server, we could not do that for our deployment. This is because:
+
+* Our environment, since shared, already had a lot of VMs consuming resources
+* We needed a OS system that supported Wazuh (previous tries of this lab on our Rocky Base and Ubuntu Base failed)
+* We needed a VM that enough RAM, CPUs, and storage to support the deployment (our bases were too small)
+
+## Learning Moments: 
+
+Our first couple of tries of this lab failed because we were going for complex deployments, such as trying to use the official [Wazuh Ansible deployment scripts](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/index.html) on VMs and OS configurations that were just not compatible. Once we went simpler, everything worked.
+
+After researching and learning that Ubuntu 22.04 would work with Wazuh 4.7, we downloaded the [server install image](https://releases.ubuntu.com/22.04/) and uploaded that to our datastore2. After creating the VM with 4 CPUs, 8GB of RAM, and 40GB of thin provisioned hard disk space, we were able to turn the VM on and install the OS.
+
+`Remember to change the CD/DVD drive back to the host after installing the OS from the ISO`
+
+***
+
+# Preparing the Server VM (wazuh-ubuntu)
+
+On the Server VM, we installed the necessary packages:
+
+```
+sudo apt update
+sudo apt install -y python3 python3-apt openssh-server
+```
+
+From MGMT-Sav (the Ansible controller):
+
+```
+ssh-copy-id luser@10.0.5.87
+```
+
+The copying of the SSH public key only worked because the wazuh-ubuntu VM's network adapter was set to the bluex network so it picked up the IP address of 10.0.5.87. In a traditional environment, the IP should be static rather than assigned by DHCP. Additionally, upon installing the OS, we setup the privledged luser account.
+
+***
+
+## Test Ansible Ping
+
+We created the inventory file [ansible/inventories/milestone_8_wazuh.ini]:
+
+```
+[wazuh_server]
+10.0.5.87 ansible_ssh_user=luser
+
+[wazuh_agents]
+10.0.5.84 ansible_ssh_user=admin
+```
+
 
 
 ### `Deliverable 1.`  Demonstrate the successful ansible run and functional proof of SIEM deployment similar to [Demonstration 8.1](https://drive.google.com/file/d/1qH2I_-HCu_8c9wwD__ioWAsqi5UBfUp0/view?usp=sharing).  Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.
