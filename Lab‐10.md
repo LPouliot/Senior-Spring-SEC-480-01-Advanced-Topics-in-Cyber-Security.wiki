@@ -335,6 +335,50 @@ authLogPath: "/var/log/secure"
 syslogPath: "/var/log/messages"
 ```
 
+*** 
+
+# Troubleshooting 
+
+I came across a problem when trying to view the agent's events.
+
+First was attempting to locate all of them in the first place. 
+
+To fix this: 
+* I changed the date to look at the last 24 hours 
+* I added two filters. One to look purely at the agent, and the second one to only look at events that are at a higher level. 
+
+<img width="793" height="105" alt="image" src="https://github.com/user-attachments/assets/64be8e99-83c7-40da-829a-5451127c2334" />
+
+However, there was another problem:
+* I was overloading the agent since my playbook generated so many events so fast that the agent's queue overflowed, and some events were lost. 
+
+<img width="908" height="321" alt="image" src="https://github.com/user-attachments/assets/895d5ca3-c3c1-42a1-9047-04ce951aa472" />
+
+To fix this:
+* I will first attempt to update the playbook, making sure pauses take place between each section.
+
+```
+- name: take a breather
+  pause:
+    seconds: 20
+```
+
+
+*** 
+
+# Events 
+
+## Within Security Events
+
+
+## Within Integrity Monitoring 
+
+
+## Within System Auditing 
+
+
+<img width="793" height="105" alt="image" src="https://github.com/user-attachments/assets/6ad8342e-766c-4bf6-b2ff-efa66aa16abc" />
+
 
 
 ## Resources
