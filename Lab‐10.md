@@ -61,7 +61,7 @@ The copying of the SSH public key only worked because the wazuh-ubuntu VM's netw
 
 ## Test Ansible Ping
 
-We created the inventory file [ansible/inventories/milestone_8_wazuh.ini]:
+We created the inventory file [milestone_8_wazuh.ini](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/inventories/milestone_8_wazuh.ini):
 
 ```
 [wazuh_server]
@@ -71,28 +71,121 @@ We created the inventory file [ansible/inventories/milestone_8_wazuh.ini]:
 10.0.5.84 ansible_ssh_user=admin
 ```
 
+Test the connectivity:
 
-
-### `Deliverable 1.`  Demonstrate the successful ansible run and functional proof of SIEM deployment similar to [Demonstration 8.1](https://drive.google.com/file/d/1qH2I_-HCu_8c9wwD__ioWAsqi5UBfUp0/view?usp=sharing).  Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.
-
-### `Deliverable 2.`  Demonstrate the successful ansible run and functional proof of SIEM Agent deployment similar to [Demonstration 8.2](https://drive.google.com/file/d/14O7xKmM2QjcxBR-sdRenkCnCEn0rBUHC/view?usp=sharing). Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.  Demonstrate that events are flowing from your agent system to your SIEM.
-
-### `Deliverable 3.` Create an Ansible Playbook to further demonstrate your SIEM capabilities.
-
+```
+ansible wazuh_server -i inventories/milestone_8_wazuh.ini -m ping
+```
 
 ***
 
-# SIEM of Choice: Wazuh 
+# Wazuh Server Installation Playbook
 
-## Documents Used:
+The playbook we wrote is based on a lab from a previous lab where we [manually installed Wazuh](https://github.com/LPouliot/Junior-Spring-SEC-350-Enterprise-and-Network-Security-Controls/wiki/Lab%E2%80%9003%E2%80%902).
 
-[Deploying Wazuh - Wazuh Main Page](https://documentation.wazuh.com/current/deployment-options/deploying-with-ansible/guide/index.html)
+We wrote [install-wazuh-server-ubuntu.yml](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/install-wazuh-server-ubuntu.yml):
 
-[How To Install Wazuh Security Platform using Ansible](https://computingforgeeks.com/deploy-wazuh-on-linux-using-ansible/)
+```
+- name: Install Wazuh Server (Manager + Indexer + Dashboard) on Ubuntu
+  hosts: wazuh_server
+  become: yes
 
-## Getting Started
+  tasks:
+    - name: Install dependencies
+      apt:
+        name:
+          - curl
+          - wget
+          - apt-transport-https
+          - gnupg
+        state: present
+        update_cache: yes
+
+    - name: Download Wazuh installer script
+      get_url:
+        url: https://packages.wazuh.com/4.7/wazuh-install.sh
+        dest: /tmp/wazuh-install.sh
+        mode: '0755'
+
+    - name: Run Wazuh pre-install (auto mode)
+      command: bash /tmp/wazuh-install.sh -a
+
+    - name: Run full Wazuh install (indexer + manager + dashboard)
+      command: bash /tmp/wazuh-install.sh -i -o -a
+```
+
+The command `bash wazuh-install.sh -a` runs the preinstall, whereas `bash /tmp/wazuh-install.sh -i -o -a` installs the indexer and manager/dashboard.
+
+We used basic Ansible modules like `command` to run plaintext commands in the shell, `get_url` to download the script from the web, and `apt` to install packages (similar to running sudo apt install manually).
+
+Running the playbook:
+
+```
+ansible-playbook -i inventories/milestone_8_wazuh.ini install-wazuh-server.yml --ask-pass
+```
+
+*** 
+# Troubleshoot Dashboard Login
+
+After installation, the dashboard was reachable, but the admin password was not displayed in the Ansible output. We found a [YouTube Video](https://www.youtube.com/watch?v=w3li21_79uE) that walked through how to reset the default admin password. After doing so, login to the dashboard was successful.
+
+### `Deliverable 1.`  
+
+Demonstrate the successful ansible run and functional proof of SIEM deployment similar to [Demonstration 8.1](https://drive.google.com/file/d/1qH2I_-HCu_8c9wwD__ioWAsqi5UBfUp0/view?usp=sharing).  Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.
+
+***
+
+# Wazuh Agent Deployment Ansible Playbook
+
+Since we are using an older version of Wazuh, we had to download an older OS version again to support the agent. We went with [Rocky Linux minimal ISO](https://rockylinux.org/download). This VM had:
+
+* 2 CPUS
+* 2 GB Ram
+* 20 GB HD Thin
 
 
+Updated milestone_8_wazuh.ini):
+
+```
+[wazuh_server]
+10.0.5.87 ansible_ssh_user=luser
+
+[wazuh_agents]
+10.0.5.89 ansible_ssh_user=luser
+````
+
+On the Rocky Server, we ensured that it was set up for Ansible deployment:
+
+```
+sudo hostnamectl set-hostname rocky-wazuh
+sudo dnf update -y
+sudo dnf install -y python3
+sudo dnf install -y openssh-server
+sudo systemctl enable --now sshd
+sudo dnf install -y python3-dnf
+```
+
+Made an "luser" account with sudo privileges on rocky-wazuh. From MGMT-Sav (the Ansible controller):
+```
+ssh-copy-id luser@10.0.5.89
+```
+
+Test Ansible connectivity:
+```
+ansible wazuh_agents -i inventories/milestone_8_wazuh.ini -m ping
+```
+
+We wrote [install-wazuh-agent.yml](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/blob/main/ansible/install-wazuh-agent.yml) by referencing [old lab material](https://github.com/LPouliot/Junior-Spring-SEC-350-Enterprise-and-Network-Security-Controls/wiki/Lab%E2%80%9003%E2%80%902):
+
+Run the playbook:
+
+```
+ansible-playbook -i inventories/milestone_8_wazuh.ini install-wazuh-agent.yml --ask-pass --ask-become-pass
+```
+
+### `Deliverable 2.`  
+
+Demonstrate the successful ansible run and functional proof of SIEM Agent deployment similar to [Demonstration 8.2](https://drive.google.com/file/d/14O7xKmM2QjcxBR-sdRenkCnCEn0rBUHC/view?usp=sharing). Be sure to run quickly through the code of your ansible playbook discussing the key plays associated with this part of the Milestone.  Demonstrate that events are flowing from your agent system to your SIEM.
 
 *** 
 
