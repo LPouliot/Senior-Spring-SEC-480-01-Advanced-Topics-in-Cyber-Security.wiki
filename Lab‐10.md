@@ -292,8 +292,10 @@ Using the information above, along with many resources, I have configured a play
 
 The last section is about clean up, ensuring that the test directory is removed afterward. 
 
-`To Run the Playbook:`
-* Ensure to be in the inventory directory 
+## `To Run the Playbook:`
+
+Ensure to be in the inventory directory 
+
 ```
 ansible-playbook -i milestone_8_wazuh.ini wazuh-alert.yml --ask-become-pass
 ```
