@@ -292,6 +292,12 @@ Using the information above, along with many resources, I have configured a play
 
 The last section is about clean up, ensuring that the test directory is removed afterward. 
 
+`To Run the Playbook:`
+* Ensure to be in the inventory directory 
+```
+ansible-playbook -i milestone_8_wazuh.ini wazuh-alert.yml --ask-become-pass
+```
+
 ## The Variable File
 
 As I want to be consistent and ensure there are as few typos as possible, the [wazuh-agent-vars.yml](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/tree/main/ansible/inventories) file will contain all of the variables used for the playbook. 
@@ -326,6 +332,8 @@ authLogPath: "/var/log/secure"
 # Syslog pathing for injection simulation
 syslogPath: "/var/log/messages"
 ```
+
+
 
 ## Resources
 
