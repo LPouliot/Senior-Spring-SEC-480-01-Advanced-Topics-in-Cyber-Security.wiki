@@ -96,7 +96,7 @@ In this first of three parts of the course, we will investigate how a systems ad
 ***
 ## Week 13: 
 
-[Milestone 9 - Blue.local](
+[Milestone 9 - Blue.local](https://github.com/LPouliot/Senior-Spring-SEC-480-01-Advanced-Topics-in-Cyber-Security/wiki/Lab%E2%80%9011)
 
 ***
 ## Week 14: 
