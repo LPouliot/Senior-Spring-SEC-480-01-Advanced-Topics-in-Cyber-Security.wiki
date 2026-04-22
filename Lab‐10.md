@@ -66,35 +66,55 @@ Communication:
 
 Wazuh agent modules:
 * All agent modules are configurable and perform different security tasks. This modular architecture allows you to configure each module according to your security needs
+
 * Log collector:
-* * Reads flag log files, Windows events, collecting OS and application log messages
-* * Supports XPath filters for Windows, recognizes multi-line formats like Linux Audit logs
-* * Enrich JSON events with metadata
+> Reads flag log files, Windows events, collecting OS and application log messages
+>
+> Supports XPath filters for Windows, recognizes multi-line formats like Linux Audit logs
+>
+> Enrich JSON events with metadata
+
 * Command execution:
-* * Runs Auth cmds, collecting output and reporting back to Wazuh server.
-* * Used to monitor available disk space for getting a list of recent logged-in users
+> Runs Auth cmds, collecting output and reporting back to Wazuh server.
+>
+> Used to monitor available disk space for getting a list of recent logged-in users
+
 * File integrity monitoring (FIM):
-* * Monitors the file system, reporting when files are created, deleted, modified
-* * Tracks changes in attributes, permissions, ownership, and content
-* * During an event, it takes who, what, and when details 
+> Monitors the file system, reporting when files are created, deleted, modified
+>
+> Tracks changes in attributes, permissions, ownership, and content
+> 
+> During an event, it takes who, what, and when details 
+
 * Security configuration assessment (SCA):
-* * Provides configuration assessment with out-of-the-box checks based on CIS (Center of Internet Security)
-* * Users can also create their own SCA checkers 
+> Provides configuration assessment with out-of-the-box checks based on CIS (Center of Internet Security)
+>
+> Users can also create their own SCA checkers 
+
 * System inventory: 
-* * Runs scans to collect inventory data like OS version, network int, running processes, installed apps, open ports 
-* * Results stored in local SQLite databases
+> Runs scans to collect inventory data like OS version, network int, running processes, installed apps, open ports 
+>
+> Results stored in local SQLite databases
+
 * Malware detection: 
-* * Non-signature-based approach to detect anomalies and possible presence of rootkits
-* * Looks for hidden processes, files, ports while monitoring system calls
+> Non-signature-based approach to detect anomalies and possible presence of rootkits
+>
+> Looks for hidden processes, files, ports while monitoring system calls
+
 * Active Response: 
-* * Runs automatic actions when threats are detected, responds to block a network connection, stop running processes, or delete mal file. 
-* * Users can create custom responses, such as taking network traffic, scanning a file with an antivirus. 
+> Runs automatic actions when threats are detected, responds to block a network connection, stop running processes, or delete mal file. 
+>
+> Users can create custom responses, such as taking network traffic, scanning a file with an antivirus. 
+
 * Container security monitoring: 
-* * Integrates with Docker Engine API to monitor changes in a containerized environment
-* * ex: detects changes to container images, network config, data volumes. 
+> Integrates with Docker Engine API to monitor changes in a containerized environment
+>
+> ex: detects changes to container images, network config, data volumes. 
+
 * Cloud security monitoring: 
-* * Monitors cloud providers like Amazon Web Services, Microsoft Azure, Google GCP, communicating with their APIs.
-* * Detects changes to cloud infrastructure and collects cloud services log data, AWS, CloudTrail, GCP Pub/Sub, and Azure Active Directory. 
+> Monitors cloud providers like Amazon Web Services, Microsoft Azure, Google GCP, communicating with their APIs.
+>
+> Detects changes to cloud infrastructure and collects cloud services log data, AWS, CloudTrail, GCP Pub/Sub, and Azure Active Directory. 
 
 Link to Testing Decoders and rules for Wazuh Agent:
 * [Testing decoders and rules](https://documentation.wazuh.com/current/user-manual/ruleset/testing.html)
