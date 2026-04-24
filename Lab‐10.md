@@ -370,6 +370,15 @@ To fix this:
 # Events 
 
 
+<img width="1762" height="498" alt="image" src="https://github.com/user-attachments/assets/2d8d0ae8-c7c2-486c-8933-6204d53084fe" />
+
+<img width="1767" height="461" alt="image" src="https://github.com/user-attachments/assets/07434a58-df65-4b56-95ac-9b8d1bd62220" />
+
+<img width="1745" height="561" alt="image" src="https://github.com/user-attachments/assets/5b230918-e674-4071-90f4-cec77a6f7d92" />
+
+<img width="1512" height="646" alt="image" src="https://github.com/user-attachments/assets/a9a15aba-9434-4860-a935-b74cf08eb225" />
+
+<img width="1508" height="622" alt="image" src="https://github.com/user-attachments/assets/5b96333c-650c-4ec3-9296-3633d1bcd780" />
 
 
 ## Resources
