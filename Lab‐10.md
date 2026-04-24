@@ -369,9 +369,6 @@ To fix this:
 
 # Events 
 
-<img width="793" height="105" alt="image" src="https://github.com/user-attachments/assets/cfd570d6-943f-479c-980b-f37649ea30b8" />
-
-
 ## Within Security Events
 
 
