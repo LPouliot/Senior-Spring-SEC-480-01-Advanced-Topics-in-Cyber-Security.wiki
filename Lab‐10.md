@@ -369,6 +369,9 @@ To fix this:
 
 # Events 
 
+<img width="793" height="105" alt="image" src="https://github.com/user-attachments/assets/cfd570d6-943f-479c-980b-f37649ea30b8" />
+
+
 ## Within Security Events
 
 
@@ -377,8 +380,6 @@ To fix this:
 
 ## Within System Auditing 
 
-
-<img width="793" height="105" alt="image" src="https://github.com/user-attachments/assets/6ad8342e-766c-4bf6-b2ff-efa66aa16abc" />
 
 
 
