@@ -369,14 +369,6 @@ To fix this:
 
 # Events 
 
-## Within Security Events
-
-
-## Within Integrity Monitoring 
-
-
-## Within System Auditing 
-
 
 
 
